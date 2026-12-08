@@ -1,0 +1,36 @@
+{
+  "id": "software-factory",
+  "prefix": "SF",
+  "columns": [
+    {"key": "intake", "label": "Entrada"},
+    {"key": "spec", "label": "Spec"},
+    {"key": "build", "label": "Build"},
+    {"key": "validate", "label": "Validate"},
+    {"key": "pr", "label": "PR"},
+    {"key": "done", "label": "Hecho"}
+  ],
+  "moves": {
+    "agent": {
+      "intake": ["spec"],
+      "spec": ["build"],
+      "build": ["validate"],
+      "validate": ["pr"],
+      "pr": [],
+      "done": []
+    },
+    "human": {
+      "intake": ["spec", "build", "validate", "pr"],
+      "spec": ["build", "validate", "pr"],
+      "build": ["validate", "pr"],
+      "validate": ["pr", "build"],
+      "pr": ["done", "build"],
+      "done": []
+    }
+  },
+  "wip": {
+    "build": 2,
+    "validate": 2
+  },
+  "dispatch_columns": ["intake"],
+  "terminal": "done"
+}

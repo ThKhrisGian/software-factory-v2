@@ -1,0 +1,41 @@
+{
+  "id": "software-factory-v2",
+  "version": 1,
+  "board": {
+    "pickup_column": "intake",
+    "terminal_column": "done",
+    "columns": ["intake", "spec", "build", "validate", "pr", "done"]
+  },
+  "brief": {
+    "repo_key": "repo:",
+    "missing_repo": "block"
+  },
+  "stages": [
+    {
+      "id": "spec",
+      "column": "spec",
+      "agent": "spec-writer",
+      "skill": "factory-spec",
+      "artifact": "spec.md"
+    },
+    {
+      "id": "build",
+      "column": "build",
+      "agent": "builder",
+      "skill": "factory-build",
+      "artifact": "handoff.md"
+    },
+    {
+      "id": "validate",
+      "column": "validate",
+      "agent": "validator",
+      "skill": "factory-validate",
+      "artifact": "review.md"
+    }
+  ],
+  "pr": {
+    "column": "pr",
+    "artifact": "pr.md",
+    "branch_prefix": "factory/"
+  }
+}

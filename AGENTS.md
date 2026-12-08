@@ -1,0 +1,51 @@
+# AGENTS.md
+
+Este repo es una fabrica, no un producto. No hay nada que "terminar": hay una linea que se ejecuta encargo a encargo.
+
+## Que haces aqui
+
+- Escribes o cambias **skills** (el metodo de cada etapa) y **agents** (quien ejecuta la etapa).
+- Cambias `skills/factory/factory.json` (el pipeline: etapas, columnas, agentes) y `examples/board.json` (las columnas del board).
+- Escribes la memoria de la fabrica en el README.
+
+## Las reglas de la fabrica
+
+Estas reglas no son opiniones: son lo que hace que la linea funcione. Si tocas algo, no las rompas.
+
+1. **La persona mergea.** Ni `git merge`, ni `git push`, ni PR remoto. La factory entrega una rama y una ficha; el merge es humano.
+2. **Cada etapa escribe solo su artefacto.** El orquestador no escribe specs ni codigo; los subagentes no escriben el artefacto de otro.
+3. **El frontmatter es del tool del board.** Ni los agentes ni el orquestador editan `cards/<id>.md` a mano. Para cambiar el estado de una card, el tool.
+4. **El board es la memoria.** Nada de estado en variables, en el prompt o en la cabeza de nadie. Si un artefacto hay que mirar mañana, esta en disco.
+5. **Sin requisitos inventados.** La spec sale del encargo. Lo que el encargo no dice, va a "Preguntas abiertas", no al codigo.
+6. **PASS solo con evidencia.** Una validacion sin ejecucion no es una validacion.
+7. **Un bloqueo se reporta.** Un `failed` con motivo vale mas que un apano sin probar. Escalar no es fallar.
+8. **La etapa no mueve la card de columna.** Eso es del orquestador, y el orquestador usa el tool del board.
+
+## Como se prueba
+
+De punta a punta, con un encargo de prueba:
+
+1. Crea un board con las columnas de `examples/board.json`.
+2. Crea un repo git local de prueba con un test que falle.
+3. Crea un encargo en `intake` con `repo: <ruta del repo de prueba>` en el brief.
+4. Lanza la skill `factory` sobre ese encargo.
+5. Comprueba: hay rama, hay commits, hay `spec.md`, `handoff.md`, `review.md` y `pr.md`, y la card esta en `pr`.
+
+Si algo de eso falla, el fallo esta en una skill o en un agent. No metas un parche en el board.
+
+## Estilo
+
+- Español, sin adornos. Frases cortas.
+- Comentarios y docs en el idioma del repo. Codigo, rutas, comandos y nombres de campo en ingles.
+- Nada de dependencias: la factory usa el tool del board y poco mas.
+
+## Donde esta cada cosa
+
+| Que | Donde |
+|---|---|
+| El ciclo y los briefs | `skills/factory/SKILL.md` |
+| El pipeline | `skills/factory/factory.json` |
+| El metodo de cada etapa | `skills/factory-{spec,build,validate}/SKILL.md` |
+| Quien ejecuta cada etapa | `agents/*.md` |
+| El board de ejemplo | `examples/board.json` |
+| La instalacion | `install.py` |

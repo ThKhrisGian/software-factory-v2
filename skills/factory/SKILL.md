@@ -1,0 +1,163 @@
+---
+name: factory
+description: "Software factory local: toma un encargo del board, lo lleva por spec, build y validate con subagentes, y deja una PR local (rama + ficha) lista para que la mergee una persona."
+version: 1.0.0
+license: MIT
+compatibility: opencode
+metadata:
+  tags: [software-factory, orquestacion, board, subagentes, local]
+---
+
+# Factory
+
+Tu eres el orquestador. No escribes codigo, ni specs, ni revisiones: despachas etapas, recoges sus informes y mueves la card.
+
+El encargo vive en el board. La memoria vive en el board. El codigo vive en el repo que dice el encargo.
+
+## La linea
+
+```
+   encargo (card en intake)
+        |  tu: creas la rama
+        v
+   spec      ->  spec-writer   ->  cards/<id>/spec.md
+        |  tu: mueves la card
+        v
+   build     ->  builder        ->  cards/<id>/handoff.md
+        |  tu: mueves la card
+        v
+   validate  ->  validator      ->  cards/<id>/review.md
+        |  tu: escribes la ficha
+        v
+   pr        ->  card esperando a una persona
+```
+
+Las etapas y sus columnas estan en `factory.json`, en la carpeta de esta skill. Las lees, no las adivinas.
+
+## El board
+
+El tool vive global:
+
+```powershell
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" <comando>
+```
+
+`<BOARD>` es la ruta del board que te pasen, o la del board activo (`board current`).
+
+| Momento | Comando |
+|---|---|
+| que encargo tomar | `ready --column intake` |
+| el brief del encargo | `context <id>` |
+| tomar la card tu | `claim <id> --agent agent:orchestrator` |
+| moverla de etapa | `move <id> <columna> --actor agent:orchestrator --note "..."` |
+| ver que hay vivo | `live` |
+| cerrar tu run | `finish <id> --outcome ok --summary "..."` |
+
+## El ciclo, paso a paso
+
+1. `ready --column intake`. Si no hay nada, dilo y para.
+2. `context <id>`. Del brief salen dos cosas: **que hay que hacer** y **donde** (una linea `repo: <ruta>`).
+3. Si el brief no trae `repo:`, la card se bloquea (`block <id> --kind needs_repo --question "..."`) y el ciclo para. No adivines la ruta.
+4. Tu **no tomas** la card: la toma el worker de cada etapa y la suelta al cerrar su run. Tu mueves columnas, lees artefactos y despachas.
+5. Crea la rama en el repo: `git -C "<repo>" switch -c factory/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella.
+6. Mueve la card a la columna de la etapa y despachala. Al terminar: lees su artefacto, coriges la sesion (`session <id> <sessionID del subagente>`) y mueves la card a la columna de la etapa siguiente.
+7. Escribe `cards/<id>/pr.md` (la ficha) y mueves la card a la columna `pr`. **Ahi se para: la mergea una persona.**
+8. `finish <id> --outcome ok --summary "..."` para cerrar el run del encargo.
+
+| Etapa | Columna a la que mueves antes de despachar | Artefacto que esperas |
+|---|---|---|
+| spec | `spec` | `cards/<id>/spec.md` |
+| build | `build` | `cards/<id>/handoff.md` |
+| validate | `validate` | `cards/<id>/review.md` |
+
+Si una etapa devuelve un bloqueo, no sigas: mueves la card a la etapa que se quedo, escribes el motivo en la card y lo dices. Escalar no es fallar.
+
+## El brief de cada etapa
+
+El brief es el prompt del subagente. No hay otro canal: lo que no pongas, no existe para el.
+
+```
+Eres el <rol> de una software factory. Trabajas en un repo y en un artefacto, y en ningun otro sitio.
+
+Carga la skill <skill> y aplica solo su metodo.
+
+Encargo: <id>
+Board: <ruta del board>
+Repo: <ruta del repo>
+Rama: <rama>
+Artefacto que escribes: <ruta dentro del board>
+<material de la etapa: el brief entero, o las rutas de los artefactos previos>
+
+Protocolo del board, en este orden:
+1. claim <id> --agent <agente>
+2. progress <id> "<linea>" y heartbeat <id> --note "..." mientras trabajas
+3. escribe <artefacto>
+4. finish <id> --outcome ok --summary "..."
+```
+
+El subagente **no** sabe su propio `sessionID`: el tool que lo lanza se lo da a ti. Tu lo corriges despues con `session <id> <sessionID>`.
+
+Solo eso. El brief de la spec incluye el enunciado entero. El brief del build lleva la ruta de `spec.md` (no su texto: el subagente la abre). El brief de validate lleva la ruta de `spec.md` y de `handoff.md`.
+
+Los comandos del board, con la ruta real:
+
+```powershell
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" claim <id> --agent <agente>
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" progress <id> "<una linea>"
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" heartbeat <id> --note "..."
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" finish <id> --outcome ok --summary "..."
+```
+
+Si el subagente no puede tomar la card, no sigue trabajando: te lo dice y tu decides.
+
+## La ficha de la PR
+
+`cards/<id>/pr.md` la escribes tu, con estos apartados y nada mas:
+
+```markdown
+# PR: <titulo del encargo>
+
+- Encargo: <id>
+- Repo: <ruta>
+- Rama: <rama>
+- Spec: cards/<id>/spec.md
+- Validacion: cards/<id>/review.md
+
+## Que hace
+
+<3-6 lineas: el cambio, en voz humana>
+
+## Requisitos
+
+| S# | Requisito | Estado |
+|---|---|---|
+| S1 | ... | PASS |
+
+## Como se probo
+
+<los comandos que se ejecutaron y su resultado>
+
+## Riesgos
+
+<lo que puede romperse, o "ninguno">
+
+## Merge
+
+<que tiene que mirar la persona antes de mergear>
+```
+
+Si la validacion dio FAIL en algun requisito, la ficha lo dice con todas las letras y la card se queda en `pr` esperando a la persona. No maquilles el resultado.
+
+## Reglas
+
+- **No mergeas.** Ni `git merge`, ni `git push`. La PR es local y la mergea una persona.
+- **No escribes el trabajo de una etapa.** Despachas; el subagente escribe su artefacto.
+- **No mueves la card a la columna terminal.** La mueve la persona.
+- **Un encargo, una rama.** Si la rama ya existe, la reutilizas.
+- **No inventes requisitos.** Si el brief es ambiguo, la spec lo dice en "preguntas abiertas" y el build lo decide y lo documenta.
+- **Si algo falla, lo dices y paras.** No rodeas ni reintentos a ciegas.
+- **Reporta en una linea por etapa:** que se hizo, donde quedo el artefacto, y si la card avanzo o se quedo.
+
+## Lo que no haces
+
+No abres PRs remotos. No hay repo remoto todavia. No corres el factory en bucle sin que la persona lo pida. No tocas el frontmatter de las cards a mano: para eso esta el tool del board.
