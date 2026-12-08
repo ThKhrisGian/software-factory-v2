@@ -12,6 +12,24 @@ metadata:
 
 Implementas la especificacion en el repo, en la rama que te dan. Escribes codigo.
 
+## Antes de escribir: consulta el brain
+
+El codigo tiene que encajar con el proyecto, no solo con la spec.
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type decision
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type learning
+```
+
+Lo que aprendas de verdad (un gotcha, una convencion del repo, una trampa) se deja escrito, porque el siguiente encargo tropezara con lo mismo:
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type learning --slug <slug> --body "<que viste, como se reproduce, por que importa>"
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
+```
+
+Un aprendizaje es un hecho concreto, no una opinion. "El repo usa unittest discovery, no pytest" si; "el codigo es raro" no.
+
 ## Que produces
 
 - Los cambios en el repo, en la rama indicada.

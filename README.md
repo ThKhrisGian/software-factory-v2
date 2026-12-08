@@ -43,6 +43,8 @@ Las etapas, columnas, agentes y artefactos estan en `skills/factory/factory.json
 | `skills/factory-spec/SKILL.md` | metodo de la etapa spec |
 | `skills/factory-build/SKILL.md` | metodo de la etapa build |
 | `skills/factory-validate/SKILL.md` | metodo de la etapa validate |
+| `skills/factory-memory/SKILL.md` | el brain: memoria durable del proyecto y su disciplina |
+| `skills/factory-memory/scripts/` | `memory_save.py`, `memory_query.py`, `memory_index.py` |
 | `examples/board.json` | el board de la factory: columnas, transiciones, wip |
 | `install.py` | instala agentes y skills en el agente |
 
@@ -84,6 +86,37 @@ python "$HOME\.config\opencode\tools\board.py" add "Exportar el board a CSV" --c
 
 Si el brief no trae `repo:`, la card se bloquea y la factory para: no adivina la ruta.
 
+## El brain
+
+El board guarda la memoria del **proceso** (encargos, runs, eventos, artefactos). El brain guarda la memoria del **proyecto**: lo que el codigo no dice.
+
+```
+<repo>/.factory/memory/
+├── index.md          # derivado, se regenera
+├── decision/         # NNNN-slug.md, inmutables, se superan con --supersedes
+├── learning/         # <slug>.md, hechos concretos
+└── architecture/     # architecture.md, el mapa vivo del repo
+```
+
+Un repo, un brain. Vive **en el repo** para que viaje con el codigo, se versione con git y se revise en el PR.
+
+Las tres etapas lo consultan **antes de decidir**:
+
+| Etapa | Consulta | Escribe cuando |
+|---|---|---|
+| spec | `decision`, `architecture` | decide algo que el encargo no fijaba |
+| build | `decision`, `architecture`, `learning` | descubre un gotcha del repo |
+| validate | `decision`, `learning` | encuentra un defecto con causa raiz |
+
+```powershell
+$s = "$HOME\.config\opencode\skills\factory-memory\scripts"
+python "$s\memory_query.py" --root "<repo>" --text postgres
+python "$s\memory_save.py" --root "<repo>" --type learning --slug el-repo-usa-tabs --body "..."
+python "$s\memory_index.py" --root "<repo>"
+```
+
+Una decision se valida antes de escribirse (columna MADR, dos opciones minimo, consecuencias en las dos direcciones) y no se edita nunca: se supera con otra (`--supersedes`), y la vieja queda como historia.
+
 ## Lanzar la factory
 
 En OpenCode, pidele al agente principal:
@@ -105,8 +138,9 @@ python "$HOME\.config\opencode\tools\board.py" dashboard --open   # el board en 
 
 - **Repos remotos.** No hay `push`, ni PR de GitHub, ni issues de GitHub. Todo local.
 - **Rondas de revision.** Una sola pasada de validacion. No hay bucle de arreglar-y-revisar.
+- **Gate de riesgo.** No hay un paso que clasifique el cambio (backend, base de datos, nucleo) y decida si necesita a una persona antes de seguir. En la v2 **todo** acaba en `pr` esperando merge: es la version conservadora.
 - **Encargos en paralelo.** El orquestador procesa uno por vez. El board ya soportaria varios.
 - **Cron.** No hay programacion: se lanza a mano.
-- **Memoria por proyecto.** La memoria es el board, no una carpeta `.software-factory/memory`.
+- **Mapa de arquitectura generado.** El registro `architecture/` existe y se actualiza a mano; generarlo con `code-wiki` (que ya sabe sacar `architecture.md` con diagramas Mermaid de cualquier repo) es el siguiente enganche.
 
 Esos son los siguientes escalones, no la primera tanda del dia uno.

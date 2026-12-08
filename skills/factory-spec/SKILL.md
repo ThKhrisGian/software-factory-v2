@@ -12,6 +12,24 @@ metadata:
 
 Escribes la especificacion de un encargo. No escribes codigo.
 
+## Antes de escribir: consulta el brain
+
+El proyecto tiene memoria de lo que ya decidio. Si la spec la contradice, el build la va a contradecer tambien (o peor: a hacer las dos cosas).
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type decision
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type learning
+```
+
+Si el brain tiene una decision vigente que choca con el encargo, **no laabes**: escribe en "Preguntas abiertas" que el encargo contradice la decision `ADR-00NN`, y sigue. Si no hay brain todavia, sigue: no es bloqueante.
+
+Cuando tomes una decision que el encargo no fijaba, dejala en el brain (una decision, con sus dos opciones y sus consecuencias):
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type decision --slug <slug> --title "<titulo>" --body-file <fichero>
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
+```
+
 ## Que produces
 
 Un unico archivo: `cards/<id>/spec.md`, dentro del board. Con esta forma:

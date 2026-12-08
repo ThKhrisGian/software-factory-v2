@@ -15,11 +15,12 @@ Estas reglas no son opiniones: son lo que hace que la linea funcione. Si tocas a
 1. **La persona mergea.** Ni `git merge`, ni `git push`, ni PR remoto. La factory entrega una rama y una ficha; el merge es humano.
 2. **Cada etapa escribe solo su artefacto.** El orquestador no escribe specs ni codigo; los subagentes no escriben el artefacto de otro.
 3. **El frontmatter es del tool del board.** Ni los agentes ni el orquestador editan `cards/<id>.md` a mano. Para cambiar el estado de una card, el tool.
-4. **El board es la memoria.** Nada de estado en variables, en el prompt o en la cabeza de nadie. Si un artefacto hay que mirar mañana, esta en disco.
-5. **Sin requisitos inventados.** La spec sale del encargo. Lo que el encargo no dice, va a "Preguntas abiertas", no al codigo.
-6. **PASS solo con evidencia.** Una validacion sin ejecucion no es una validacion.
-7. **Un bloqueo se reporta.** Un `failed` con motivo vale mas que un apano sin probar. Escalar no es fallar.
-8. **La etapa no mueve la card de columna.** Eso es del orquestador, y el orquestador usa el tool del board.
+4. **El board es la memoria del proceso.** Nada de estado en variables, en el prompt o en la cabeza de nadie. Si un artefacto hay que mirar manana, esta en disco.
+5. **El brain es la memoria del proyecto.** Antes de decidir, consulta `<repo>/.factory/memory/`. Si contradices una decision vigente, no laabes: lo dices. Si descubres algo que el codigo no dice, lo dejas escrito con los scripts.
+6. **Sin requisitos inventados.** La spec sale del encargo. Lo que el encargo no dice, va a "Preguntas abiertas", no al codigo.
+7. **PASS solo con evidencia.** Una validacion sin ejecucion no es una validacion.
+8. **Un bloqueo se reporta.** Un `failed` con motivo vale mas que un apano sin probar. Escalar no es fallar.
+9. **La etapa no mueve la card de columna.** Eso es del orquestador, y el orquestador usa el tool del board.
 
 ## Como se prueba
 
@@ -46,6 +47,7 @@ Si algo de eso falla, el fallo esta en una skill o en un agent. No metas un parc
 | El ciclo y los briefs | `skills/factory/SKILL.md` |
 | El pipeline | `skills/factory/factory.json` |
 | El metodo de cada etapa | `skills/factory-{spec,build,validate}/SKILL.md` |
+| El brain y sus scripts | `skills/factory-memory/SKILL.md`, `skills/factory-memory/scripts/` |
 | Quien ejecuta cada etapa | `agents/*.md` |
 | El board de ejemplo | `examples/board.json` |
 | La instalacion | `install.py` |

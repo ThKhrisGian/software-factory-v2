@@ -10,6 +10,11 @@
     "repo_key": "repo:",
     "missing_repo": "block"
   },
+  "memory": {
+    "subpath": ".factory/memory",
+    "types": ["decision", "learning", "architecture"],
+    "skill": "factory-memory"
+  },
   "stages": [
     {
       "id": "spec",

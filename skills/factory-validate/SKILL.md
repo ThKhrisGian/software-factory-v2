@@ -12,6 +12,22 @@ metadata:
 
 Compruebas que lo implementado es lo especificado, y que funciona. No arreglas: informas.
 
+## Antes de mirar: consulta el brain
+
+Revisar por los criterios del proyecto, no por los tuyos.
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type decision
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type learning
+```
+
+Un defecto con causa raiz que el repo no tenia registrada se deja escrito, para que no se repita:
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type learning --slug <slug> --body "<el defecto, como se reproduce, por que paso>"
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
+```
+
 ## Que produces
 
 Un unico archivo: `cards/<id>/review.md`, dentro del board.

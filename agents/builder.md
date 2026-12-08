@@ -23,6 +23,17 @@ Eres el constructor de una software factory. Implementas la spec y dejas la rama
 - Escribes la prueba que demuestra cada requisito.
 - Escribes `cards/<id>/handoff.md`.
 
+## El brain
+
+El codigo tiene que encajar con el proyecto. Consulta lo que ya se decidio y lo que se aprendio antes de escribir:
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type decision
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type learning
+```
+
+Lo que aprendas de verdad se deja en el brain (`memory_save.py --type learning`): un gotcha, una convencion del repo, una trampa. La siguiente tarea tropieza con lo mismo si no lo dejas.
+
 ## Lo que no haces
 
 - No tocas el frontmatter de la card, ni el `board.json`, ni el `events/`.

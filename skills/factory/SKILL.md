@@ -58,11 +58,12 @@ python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" <comando>
 1. `ready --column intake`. Si no hay nada, dilo y para.
 2. `context <id>`. Del brief salen dos cosas: **que hay que hacer** y **donde** (una linea `repo: <ruta>`).
 3. Si el brief no trae `repo:`, la card se bloquea (`block <id> --kind needs_repo --question "..."`) y el ciclo para. No adivines la ruta.
-4. Tu **no tomas** la card: la toma el worker de cada etapa y la suelta al cerrar su run. Tu mueves columnas, lees artefactos y despachas.
-5. Crea la rama en el repo: `git -C "<repo>" switch -c factory/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella. La **rama base** es la otra que hay en el repo: la sacas de `git -C "<repo>" branch`, no la supongas (puede ser `master` o `main`).
-6. Mueve la card a la columna de la etapa y despachala. Al terminar: lees su artefacto, coriges la sesion (`session <id> <sessionID del subagente>`) y mueves la card a la columna de la etapa siguiente.
-7. Escribe `cards/<id>/pr.md` (la ficha) y mueves la card a la columna `pr`. **Ahi se para: la mergea una persona.**
-8. `finish <id> --outcome ok --summary "..."` para cerrar el run del encargo.
+4. Asegura que el repo tiene brain: `python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --init` (es idempotente). El brain es **por repo**: guarda lo que el codigo no dice, y las etapas lo consultan antes de decidir.
+5. Tu **no tomas** la card: la toma el worker de cada etapa y la suelta al cerrar su run. Tu mueves columnas, lees artefactos y despachas.
+6. Crea la rama en el repo: `git -C "<repo>" switch -c factory/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella. La **rama base** es la otra que hay en el repo: la sacas de `git -C "<repo>" branch`, no la supongas (puede ser `master` o `main`).
+7. Mueve la card a la columna de la etapa y despachala. Al terminar: lees su artefacto, coriges la sesion (`session <id> <sessionID del subagente>`) y mueves la card a la columna de la etapa siguiente.
+8. Escribe `cards/<id>/pr.md` (la ficha) y mueves la card a la columna `pr`. **Ahi se para: la mergea una persona.**
+9. `finish <id> --outcome ok --summary "..."` para cerrar el run del encargo.
 
 | Etapa | Columna a la que mueves antes de despachar | Artefacto que esperas |
 |---|---|---|
@@ -87,6 +88,7 @@ Repo: <ruta del repo>
 Rama: <rama>
 Rama base: <la otra rama del repo>
 Artefacto que escribes: <ruta dentro del board>
+Brain: <repo>/.factory/memory/ (consulta decision y learning antes de decidir)
 <material de la etapa: el brief entero, o las rutas de los artefactos previos>
 
 Protocolo del board, en este orden:
