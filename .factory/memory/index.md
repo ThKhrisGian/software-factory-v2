@@ -16,6 +16,7 @@ _sin registros_
 | 0004 | Un tipo de cambio por encargo, resuelto desde el brief | accepted | 2026-12-08 | `decision/0004-un-tipo-de-cambio-por-encargo.md` |
 | 0005 | La ejecucion va por subagentes y la mergea una persona | accepted | 2026-12-08 | `decision/0005-ejecucion-por-subagentes.md` |
 | 0006 | El brain tiene tres tipos de registro: decision, learning, architecture | accepted | 2026-12-08 | `decision/0006-el-brain-tiene-tres-tipos.md` |
+| 0007 | Toda decision de arquitectura se guarda como ADR, y el validador lo comprueba | accepted | 2026-12-08 | `decision/0007-toda-decision-de-arquitectura-se-guarda.md` |
 
 ## learning
 
