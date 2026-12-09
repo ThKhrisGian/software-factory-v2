@@ -3,7 +3,7 @@ type: decision
 title: "Toda decision de arquitectura se guarda como ADR, y el validador lo comprueba"
 id: 0007
 date: 2026-12-08
-status: accepted
+status: superseded by ADR-0008
 ---
 
 ## Context and Problem Statement
