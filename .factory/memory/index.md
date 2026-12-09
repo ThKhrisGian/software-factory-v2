@@ -6,7 +6,7 @@ Derivado de los registros en disco. Se regenera con `memory_index.py`; no se edi
 
 | id | titulo | status | fecha | ruta |
 |---|---|---|---|---|
-| architecture | Arquitectura | accepted | 2026-12-08 | `architecture/architecture.md` |
+| architecture | Arquitectura | accepted | 2026-12-09 | `architecture/architecture.md` |
 
 ## decision
 
@@ -26,7 +26,11 @@ Derivado de los registros en disco. Se regenera con `memory_index.py`; no se edi
 | 0012 | Una etapa puede volver a spec: el contrato del encargo es la spec | accepted | 2026-12-08 | `decision/0012-se-puede-volver-a-spec.md` |
 | 0013 | Una etapa que necesita una decision bloquea la card y falla el run | accepted | 2026-12-08 | `decision/0013-una-etapa-que-necesita-una-decision-bloquea-la-card.md` |
 | 0014 | Las reglas de transicion las aplica el tool, y la regla vive en board.json | accepted | 2026-12-08 | `decision/0014-las-reglas-de-transicion-las-aplica-el-tool.md` |
+| 0015 | Cada regla va en el alma de quien debe cumplirla | accepted | 2026-12-09 | `decision/0015-cada-regla-va-en-el-alma-de-quien-debe-cumplirla.md` |
 
 ## learning
 
-_sin registros_
+| id | titulo | status | fecha | ruta |
+|---|---|---|---|---|
+| learning-set-content-utf8-de-powershell-51-mete-bom | set-content-utf8-de-powershell-51-mete-bom | accepted | 2026-12-08 | `learning/set-content-utf8-de-powershell-51-mete-bom.md` |
+| learning-unittest-escribe-por-stderr-en-powershell-51 | unittest-escribe-por-stderr-en-powershell-51 | accepted | 2026-12-08 | `learning/unittest-escribe-por-stderr-en-powershell-51.md` |
