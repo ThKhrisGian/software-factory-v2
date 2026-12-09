@@ -31,6 +31,20 @@ Las etapas, columnas, agentes y artefactos estan en `skills/factory/factory.json
 | validate | `validate` | `validator` | `factory-validate` | `cards/<id>/review.md` |
 | pr | `pr` | orquestador | `factory` | `cards/<id>/pr.md` |
 
+### Cuando una etapa necesita una decision
+
+Las etapas no deciden arquitectura. Si una necesita una decision que no tiene, **bloquea la card y
+falla su run**; no termina en `ok` con una pregunta suelta en el artefacto:
+
+```powershell
+python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" block <id> --kind needs_decision --question "<que decision falta y por que>"
+python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" finish <id> --outcome failed --summary "..." --error "necesito una decision sobre X"
+```
+
+El orquestador la ve en `inbox`, decide (con el humano si es arquitectura, escribiendo el ADR si
+toca), responde con `answer <id> --text "<la decision>"` y re-despacha la etapa. Una card bloqueada
+**no se puede mover** por un agente: hasta que no respondes, el encargo no avanza.
+
 ## Tipos de cambio
 
 El encargo dice de que tipo es, con una linea `tipo: <tipo>` en el brief. El orquestador hace de **router**: busca el tipo en `factory.json` y le pasa a cada etapa sus secciones, sus skills y sus reglas.
