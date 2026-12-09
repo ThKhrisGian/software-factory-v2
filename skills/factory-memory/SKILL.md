@@ -100,6 +100,19 @@ Seis secciones, y el script no deja pasar una decision sin comparacion:
 
 Las opciones rechazadas son el activo: impiden que el siguiente vuelva a proponerlas. Las consecuencias van en las dos direcciones: si no ves ninguna mala, no has terminado de pensar.
 
+### Que es una decision de arquitectura
+
+Cambia la **forma** del sistema, no su contenido. Se guarda **siempre**, sin mirar lo cara que sea de revertir:
+
+- Estructura de modulos, paquetes o capas, y que depende de quien.
+- Contratos publicos: funciones, endpoints, formatos de datos persistidos.
+- Donde vive el estado (memoria, fichero, base de datos) y quien lo escribe.
+- Dependencias: que se anade, que se quita, y la politica deDEPENDencias.
+- Politica de git, CI y despliegue.
+- Los limites del sistema: que es de este repo y que no.
+
+Si un encargo decide una de estas cosas, hay un ADR. Si el brain ya tiene la decision, no se escribe otra: se aplica la vigente.
+
 ### Formato de un aprendizaje
 
 Cuerpo libre, pero un hecho concreto: que se vio, como se reproduce, y por que importa. "El repo usa tabs" es un aprendizaje. "El codigo es raro" no.
@@ -125,9 +138,9 @@ Antes de decidir, lee. Antes de escribir, comprueba que no estas duplicando un r
 
 | Etapa | Consulta antes de decidir | Escribe cuando |
 |---|---|---|
-| spec | `decision`, `architecture` | decide algo que el encargo no fijaba |
-| build | `decision`, `architecture`, `learning` | descubre un gotcha o un patron del repo |
-| validate | `decision`, `learning` | encuentra un defecto con causa raiz |
+| spec | `decision`, `architecture` | decide algo de arquitectura, o algo que el encargo no fijaba |
+| build | `decision`, `architecture`, `learning` | decide algo de arquitectura durante el trabajo, o descubre un gotcha o un patron del repo |
+| validate | `decision`, `learning` | un defecto revela que faltaba una decision de arquitectura |
 
 Una etapa que **solo se ejecuto** no escribe nada. Escribir un record no es parte del informe: el informe nombra el record y su ruta.
 
@@ -136,6 +149,7 @@ Una etapa que **solo se ejecuto** no escribe nada. Escribir un record no es part
 - **Lee antes de decidir.** Lo que el proyecto ya decidio gana a lo que supones. Si la version guardada y tu suposicion no coinciden, la guardada es la correcta hasta que alguien la supera.
 - **Cita el record, no la conversacion.** El fichero y su id.
 - **Una decision, un record.** Dos records para una decision = uno invisible.
+- **Una decision de arquitectura se guarda siempre.** Sin mirar lo cara que sea de revertir. Si toca la forma del sistema, va al brain. Lo que no se guarda es lo trivial, no lo importante.
 - **Un record para una decision trivial es tramite.** Escribe solo si la decision es cara de revertir o si el futuro va a preguntar "por que lo hicimos asi".
 - **Evidencia, no afirmaciones.** Un record dice que se hizo y que costo. "Hecho" necesita evidencia.
 - **No inventes un record.** Sin evidencia no hay record: di que no lo has encontrado.

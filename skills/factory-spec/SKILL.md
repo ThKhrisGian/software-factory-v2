@@ -35,6 +35,8 @@ Un unico archivo: `cards/<id>/spec.md`, dentro del board.
 | Riesgos | lo que puede romperse |
 | Preguntas abiertas | lo que el encargo no responde y como lo has decidido |
 
+Y una seccion fija, la lleva siempre: **Decisiones de arquitectura**.
+
 ## Antes de escribir: el brain y el codigo
 
 **El brain**, que es lo que el proyecto ya decidio:
@@ -70,6 +72,26 @@ Cuando tomes una decision que el encargo no fijaba, dejala en el brain:
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type decision --slug <slug> --title "<titulo>" --body-file <fichero>
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
 ```
+
+## Decisiones de arquitectura
+
+Una decision que cambia la forma del sistema (modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI, limites del repo) **se guarda siempre**, no por lo cara que sea de revertir. La lista exacta esta en la skill `factory-memory`.
+
+El ADR se escribe **antes** de terminar la spec, y su id va en la seccion "Decisiones de arquitectura":
+
+```markdown
+## Decisiones de arquitectura
+
+- ADR-0003: <que se decidio> (<por que>)
+```
+
+Si no tomaste ninguna, escribe "ninguna". Si una decision vigente choca con lo que exige el encargo, se guarda la nueva con `--supersedes` (la vieja queda como historia, no se borra) y lo dices aqui:
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type decision --slug <slug> --supersedes 0002 --title "<titulo>" --body-file <fichero>
+```
+
+El id que sale lo pone el script. No lo inventas.
 
 ## Como terminas
 

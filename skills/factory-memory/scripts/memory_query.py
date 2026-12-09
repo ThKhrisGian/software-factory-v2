@@ -26,6 +26,14 @@ def is_superseded(record: dict) -> bool:
     return str(record.get("status", "")).startswith("superseded")
 
 
+def id_matches(record_id: str, wanted: str) -> bool:
+    """Compara ids de decision: '0002' y 'ADR-0002' son el mismo."""
+    wanted = wanted.strip()
+    if wanted.lower().startswith("adr-"):
+        wanted = wanted[4:]
+    return record_id == wanted
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -33,6 +41,7 @@ def main() -> int:
     ap.add_argument("--text", default="", help="busca este texto en los registros")
     ap.add_argument("--type", default="", help="filtra por tipo")
     ap.add_argument("--status", default="", help="filtra por status")
+    ap.add_argument("--id", default="", help="filtra por id (0002 o ADR-0002)")
     ap.add_argument("--include-superseded", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--body", action="store_true", help="muestra el cuerpo entero")
@@ -45,6 +54,8 @@ def main() -> int:
         if args.type and record.get("type") != args.type:
             continue
         if args.status and record.get("status") != args.status:
+            continue
+        if args.id and not id_matches(str(record.get("id", "")), args.id):
             continue
         if is_superseded(record) and not args.include_superseded:
             continue

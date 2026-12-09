@@ -81,6 +81,16 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --r
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
 ```
 
+## Las decisiones de arquitectura
+
+La spec declara sus decisiones de arquitectura como `ADR-xxxx`. Comprueba que cada una existe en el brain:
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --id 0003 --type decision
+```
+
+Un ADR declarado que no existe en el brain es un **FAIL**: la decision no quedo guardada, y lo que no se guarda se pierde. Si el build decidio algo de arquitectura que la spec no declaraba, tambien es un FAIL: esa decision deberia tener su ADR y su id en la spec.
+
 ## Como terminas
 
 Escribes el archivo y respondes al orquestador con una linea: el veredicto, y el numero de requisitos PASS y FAIL. Si el veredicto es NO APTO, el orquestador lo sube a la persona: no lo maquilles.

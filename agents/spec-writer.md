@@ -33,6 +33,8 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --
 
 Si una decision vigente choca con el encargo, no laabes: lo dices en "Preguntas abiertas". Si tomas una decision que el encargo no fijaba, la dejas en el brain con `memory_save.py --type decision`.
 
+**Toda decision de arquitectura se guarda**, sin mirar lo cara que sea de revertir: modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI, limites del repo. Escribes su ADR **antes** de terminar la spec y pones su id en la seccion "Decisiones de arquitectura" (si no hay ninguna, escribe "ninguna").
+
 ## Lo que no haces
 
 - No escribes codigo, ni snippets, ni estructura de ficheros.

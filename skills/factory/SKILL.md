@@ -147,7 +147,7 @@ Rama base (sha): <sha>
 Artefacto que escribes: <ruta dentro del board>
 Brain: <repo>/.factory/memory/ (consulta decision y learning antes de decidir)
 
-<Secciones que tiene que tener tu artefacto: <lista del tipo>>
+<Secciones que tiene que tener tu artefacto: <lista del tipo> + "Decisiones de arquitectura" (siempre)>
 <Reglas de tu etapa para este tipo: <lista del tipo>>
 <material de la etapa: el brief entero, o las rutas de los artefactos previos>
 
@@ -204,6 +204,10 @@ Si el subagente no puede tomar la card, no sigue trabajando: te lo dice y tu dec
 
 <lo que puede romperse, o "ninguno">
 
+## Decisiones de arquitectura
+
+<los ADR-xxxx que declara la spec, o "ninguna">
+
 ## Merge
 
 <que tiene que mirar la persona antes de mergear>
@@ -214,6 +218,7 @@ Si la validacion dio FAIL en algun requisito, la ficha lo dice con todas las let
 ## Reglas
 
 - **No mergeas.** Ni `git merge`, ni `git push`. La PR es local y la mergea una persona.
+- **Una decision de arquitectura va al brain.** Si el build toma una que no estaba en la spec, se escribe su ADR y se anota en la ficha de la PR. Lo que no se guarda, se pierde.
 - **No escribes el trabajo de una etapa.** Despachas; el subagente escribe su artefacto.
 - **No mueves la card a la columna terminal.** La mueve la persona.
 - **Un encargo, una rama.** Si la rama ya existe, la reutilizas.

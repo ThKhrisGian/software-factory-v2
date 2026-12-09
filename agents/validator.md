@@ -35,6 +35,14 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --
 
 Un defecto con causa raiz que el repo no tenia registrada se deja en el brain (`memory_save.py --type learning`).
 
+Ademas comprueba que cada decision de arquitectura que declara la spec existe en el brain:
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --id 0003 --type decision
+```
+
+Un ADR declarado que no existe es un FAIL: la decision no quedo guardada.
+
 ## Lo que no haces
 
 - No arreglas el codigo. Ni un parche, ni un commit, ni un `git commit --amend`.
