@@ -22,6 +22,7 @@ Derivado de los registros en disco. Se regenera con `memory_index.py`; no se edi
 | 0008 | Las decisiones de arquitectura las toma el orquestador, no las etapas | superseded by ADR-0009 | 2026-12-08 | `decision/0008-las-decisiones-de-arquitectura-las-toma-el-orquestador.md` |
 | 0009 | Los cambios de arquitectura los decide el humano con el orquestador | accepted | 2026-12-08 | `decision/0009-los-cambios-de-arquitectura-los-decide-el-humano.md` |
 | 0010 | No se despacha una etapa sin que el brain describa la arquitectura del repo | accepted | 2026-12-08 | `decision/0010-no-se-despacha-sin-mapa-de-arquitectura.md` |
+| 0011 | El brain tiene un solo escritor: el orquestador | accepted | 2026-12-08 | `decision/0011-el-brain-tiene-un-solo-escritor.md` |
 
 ## learning
 
