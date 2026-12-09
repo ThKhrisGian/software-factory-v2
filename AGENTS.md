@@ -21,6 +21,8 @@ Estas reglas no son opiniones: son lo que hace que la linea funcione. Si tocas a
 7. **PASS solo con evidencia.** Una validacion sin ejecucion no es una validacion.
 8. **Un bloqueo se reporta.** Un `failed` con motivo vale mas que un apano sin probar. Escalar no es fallar.
 9. **La etapa no mueve la card de columna.** Eso es del orquestador, y el orquestador usa el tool del board.
+10. **El tipo de cambio manda.** El brief dice `tipo: <tipo>`; el orquestador lo resuelve en `factory.json` y se lo pasa a cada etapa con sus secciones, sus skills y sus reglas. Una etapa no se inventa el tipo: si el brief no lo dice, es `feature`; si dice uno que no existe, se para.
+11. **Git: una rama por encargo, un commit por requisito, el id de la card en el commit, nunca push.** La politica entera esta en `factory.json` (`git`).
 
 ## Como se prueba
 

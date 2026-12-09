@@ -1,6 +1,6 @@
 {
   "id": "software-factory-v2",
-  "version": 1,
+  "version": 2,
   "board": {
     "pickup_column": "intake",
     "terminal_column": "done",
@@ -8,7 +8,9 @@
   },
   "brief": {
     "repo_key": "repo:",
-    "missing_repo": "block"
+    "type_key": "tipo:",
+    "missing_repo": "block",
+    "default_type": "feature"
   },
   "memory": {
     "subpath": ".factory/memory",
@@ -38,9 +40,86 @@
       "artifact": "review.md"
     }
   ],
+  "change_types": {
+    "feature": {
+      "label": "Funcionalidad nueva",
+      "branch": "feature",
+      "commit": "feat",
+      "skills": ["research", "prototype"],
+      "spec": ["Objetivo", "Fuera de alcance", "Contexto", "Requisitos", "Diseno", "Riesgos", "Preguntas abiertas"],
+      "build": ["Un commit por requisito", "Una prueba por requisito", "Nada que no este en la spec"],
+      "validate": ["Cada requisito demostrado con la suite", "Nada de lo de antes roto"]
+    },
+    "bugfix": {
+      "label": "Correccion de un defecto",
+      "branch": "fix",
+      "commit": "fix",
+      "skills": ["diagnosing-bugs", "tdd"],
+      "spec": ["Sintoma", "Reproduccion", "Causa raiz", "Correccion", "Prueba de regresion", "Fuera de alcance"],
+      "build": ["Primero la prueba que falla, despues el arreglo", "El arreglo mas pequeno que la arregla", "Ningun cambio de comportamiento fuera del defecto"],
+      "validate": ["La prueba de regresion falla sin el arreglo y pasa con el", "La suite entera sigue en verde"]
+    },
+    "refactor": {
+      "label": "Reestructuracion sin cambio de comportamiento",
+      "branch": "refactor",
+      "commit": "refactor",
+      "skills": ["codebase-design", "ponytail"],
+      "spec": ["Estado actual", "Estado deseado", "Invariantes que no cambian", "Plan de pasos", "Fuera de alcance"],
+      "build": ["La suite pasa antes y despues", "Ningun cambio de comportamiento observable", "Un commit por paso del plan"],
+      "validate": ["Los tests pasan antes y despues", "El comportamiento es identico", "No hay codigo muerto nuevo"]
+    },
+    "docs": {
+      "label": "Documentacion",
+      "branch": "docs",
+      "commit": "docs",
+      "skills": ["perfect-docs"],
+      "spec": ["Que hay que documentar", "Para quien", "Fuera de alcance"],
+      "build": ["Cada ejemplo se ejecuta", "Los enlaces apuntan a algo real"],
+      "validate": ["Los ejemplos funcionan", "Los enlaces resuelven"]
+    },
+    "deps": {
+      "label": "Dependencias",
+      "branch": "chore",
+      "commit": "chore",
+      "skills": ["research", "requesting-code-review"],
+      "spec": ["Que dependencia y por que", "Version", "Impacto", "Plan de vuelta atras", "Fuera de alcance"],
+      "build": ["Un commit por dependencia", "La suite pasa con la version nueva"],
+      "validate": ["La suite pasa", "No hay avisos nuevos", "Se puede volver atras"]
+    },
+    "perf": {
+      "label": "Rendimiento",
+      "branch": "perf",
+      "commit": "perf",
+      "skills": [],
+      "spec": ["Que es lento y cuanto", "Como se mide", "Objetivo medible", "Fuera de alcance"],
+      "build": ["Medir antes y despues, con el mismo metodo", "El cambio no altera el comportamiento"],
+      "validate": ["La medida mejora", "Los tests siguen pasando"]
+    },
+    "chore": {
+      "label": "Mantenimiento sin cambio de codigo",
+      "branch": "chore",
+      "commit": "chore",
+      "skills": [],
+      "spec": ["Que hay que hacer", "Fuera de alcance"],
+      "build": ["Sin cambios de comportamiento"],
+      "validate": ["La suite sigue pasando"]
+    }
+  },
+  "git": {
+    "branch": "factory/<tipo>/<id>-<slug>",
+    "commit": "<tipo>(<id>): <que se hace>",
+    "merge": "--no-ff",
+    "base": "la rama de la que partes; se anota el sha y se pasa al build y al validador",
+    "rules": [
+      "Una rama por encargo",
+      "Un commit por requisito (o por paso del plan)",
+      "El id de la card va en el mensaje del commit",
+      "Nunca se hace push: la mergea una persona",
+      "El diff se revisa contra la base anotada, no contra la rama principal"
+    ]
+  },
   "pr": {
     "column": "pr",
-    "artifact": "pr.md",
-    "branch_prefix": "factory/"
+    "artifact": "pr.md"
   }
 }

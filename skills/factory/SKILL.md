@@ -34,6 +34,42 @@ El encargo vive en el board. La memoria vive en el board. El codigo vive en el r
 
 Las etapas y sus columnas estan en `factory.json`, en la carpeta de esta skill. Las lees, no las adivinas.
 
+## El tipo de cambio
+
+Un encargo dice que tipo de cambio es, con una linea `tipo: <tipo>` en el brief. Los tipos estan en `factory.json` (`change_types`):
+
+| Tipo | Que es | Rama | Commit | Skills extra |
+|---|---|---|---|---|
+| `feature` | funcionalidad nueva | `feature` | `feat` | research, prototype |
+| `bugfix` | correccion de un defecto | `fix` | `fix` | diagnosing-bugs, tdd |
+| `refactor` | reestructurar sin cambiar comportamiento | `refactor` | `refactor` | codebase-design, ponytail |
+| `docs` | documentacion | `docs` | `docs` | perfect-docs |
+| `deps` | dependencias | `chore` | `chore` | research, requesting-code-review |
+| `perf` | rendimiento | `perf` | `perf` | — |
+| `chore` | mantenimiento sin tocar codigo | `chore` | `chore` | — |
+
+Si el brief no dice tipo, es `feature`. Si dice un tipo que no existe, paras y lo dices: no lo inventes.
+
+Tu eres el **router**: lees el tipo en `factory.json` y lo metes en el brief de cada etapa. La etapa no lee el JSON: recibe sus secciones, sus skills y sus reglas en el prompt. Asi el metodo esta en la skill y los datos en el JSON, y no se duplica nada.
+
+## Control de versiones
+
+La politica completa esta en `factory.json` (`git`). En corto:
+
+```
+rama:    factory/<tipo>/<id>-<slug>        # feature/SF-003-anade-export, fix/SF-004-bom
+commit:  <tipo>(<id>): <que se hace>       # feat(SF-003): exporta el board a CSV
+merge:   --no-ff, por una persona
+```
+
+Reglas:
+
+1. **Una rama por encargo.** Se crea desde donde estas, y **anotas el sha base** (`git rev-parse --short HEAD`) antes de crearla. Ese sha va en el brief del build y del validador: el diff se revisa contra el, no contra la rama principal, que puede no tener el encargo anterior.
+2. **Un commit por requisito** (o por paso del plan). El mensaje lleva el prefijo del tipo y el id de la card: `fix(SF-004): el frontmatter no deshacia las comillas`.
+3. **El id de la card va en el commit.** Es el hilo entre el codigo, la spec y la memoria: `git log --grep SF-004` te dice que paso con ese encargo.
+4. **Nunca push.** La mergea una persona, con la ficha delante.
+5. **El repo se deja como estaba.** Ni merges, ni rebases de lo ajeno, ni cambios en la rama principal.
+
 ## El envoltorio
 
 Todo lo de la factory de un repo vive en una carpeta, dentro del repo:
@@ -68,7 +104,7 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
 ## El ciclo, paso a paso
 
 1. `ready --column intake`. Si no hay nada, dilo y para.
-2. `context <id>`. Del brief salen dos cosas: **que hay que hacer** y **donde** (una linea `repo: <ruta>`).
+2. `context <id>`. Del brief salen tres cosas: **que hay que hacer**, **donde** (una linea `repo: <ruta>`) y **de que tipo** (una linea `tipo: <tipo>`).
 3. Si el brief no trae `repo:`, la card se bloquea (`block <id> --kind needs_repo --question "..."`) y el ciclo para. No adivines la ruta.
 4. **Prepara el envoltorio** (una vez por repo; si ya existe, sigue):
    ```powershell
@@ -79,8 +115,8 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
    ```
    La plantilla vive en la carpeta de esta skill (`board.template.json`).
 5. Tu **no tomas** la card: la toma el worker de cada etapa y la suelta al cerrar su run. Tu mueves columnas, lees artefactos y despachas.
-6. Crea la rama en el repo: `git -C "<repo>" switch -c factory/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella. La **rama base** es la de la que partes, no la que suppose el encargo: el encargo anterior puede no estar mergeado. Anota el commit base (`git -C "<repo>" rev-parse --short HEAD` antes de crear la rama) y pasaselo al build y al validador, porque el diff contra `master` puede mezclar encargos.
-7. Mueve la card a la columna de la etapa y despachala. Al terminar: lees su artefacto, coriges la sesion (`session <id> <sessionID del subagente>`) y mueves la card a la columna de la etapa siguiente.
+6. Crea la rama en el repo segun el tipo: `git -C "<repo>" switch -c factory/<tipo>/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella. **Anota el commit base antes de crearla** (`git -C "<repo>" rev-parse --short HEAD`): ese sha va en los briefs del build y del validador, porque el diff contra la rama principal puede mezclar encargos.
+7. Mueve la card a la columna de la etapa y despachala. El brief lleva: el tipo, las secciones que pide ese tipo, las skills extra que carga, las reglas de esa etapa para ese tipo, y la base. Al terminar: lees su artefacto, coriges la sesion (`session <id> <sessionID del subagente>`) y mueves la card a la columna de la etapa siguiente.
 8. Escribe `cards/<id>/pr.md` (la ficha) y mueves la card a la columna `pr`. **Ahi se para: la mergea una persona.**
 9. `finish <id> --outcome ok --summary "..."` para cerrar el run del encargo.
 
@@ -100,14 +136,19 @@ El brief es el prompt del subagente. No hay otro canal: lo que no pongas, no exi
 Eres el <rol> de una software factory. Trabajas en un repo y en un artefacto, y en ningun otro sitio.
 
 Carga la skill <skill> y aplica solo su metodo.
+<Skills extra de este tipo de cambio: <lista>. Carga tambien la(s) que apliquen.>
 
 Encargo: <id>
+Tipo de cambio: <tipo> (<label>)
 Board: <repo>/.factory/board
 Repo: <ruta del repo>
 Rama: <rama>
-Rama base: <la otra rama del repo>
+Rama base (sha): <sha>
 Artefacto que escribes: <ruta dentro del board>
 Brain: <repo>/.factory/memory/ (consulta decision y learning antes de decidir)
+
+<Secciones que tiene que tener tu artefacto: <lista del tipo>>
+<Reglas de tu etapa para este tipo: <lista del tipo>>
 <material de la etapa: el brief entero, o las rutas de los artefactos previos>
 
 Protocolo del board, en este orden:

@@ -1,83 +1,75 @@
 ---
 name: factory-spec
-description: "Metodo de la etapa spec de la software factory: convierte un encargo en una especificacion con requisitos comprobables (S1, S2...), alcance, fuera de alcance y riesgos."
-version: 1.0.0
+description: "Metodo de la etapa spec de la software factory: convierte un encargo en una especificacion con requisitos comprobables (S1, S2...), adaptada al tipo de cambio (feature, bugfix, refactor...)."
+version: 2.0.0
 license: MIT
 compatibility: opencode
 metadata:
-  tags: [software-factory, spec, requisitos]
+  tags: [software-factory, spec, requisitos, tipos-de-cambio]
 ---
 
 # Spec
 
 Escribes la especificacion de un encargo. No escribes codigo.
 
-## Antes de escribir: consulta el brain
+## Que produces
 
-El proyecto tiene memoria de lo que ya decidio. Si la spec la contradice, el build la va a contradecer tambien (o peor: a hacer las dos cosas).
+Un unico archivo: `cards/<id>/spec.md`, dentro del board.
+
+**Las secciones son las que te dice el brief**, porque dependen del tipo de cambio (feature, bugfix, refactor, docs, deps, perf...). Tu brief las lleva. La forma de cada una:
+
+| Seccion | Que va dentro |
+|---|---|
+| Objetivo | que cambia para quien lo usa, en 1-3 lineas |
+| Fuera de alcance | lo que NO se hace en esta entrega |
+| Contexto | lo que ya existe y hay que saber: modulos, ficheros, comandos |
+| Requisitos | numerados `S1`, `S2`..., cada uno con como se comprueba |
+| Diseno | como va a quedar (solo si el brief lo pide) |
+| Sintoma / Reproduccion | que falla y como se reproduce (bugfix) |
+| Causa raiz | por que falla, no "que falla" |
+| Correccion | que se va a cambiar |
+| Prueba de regresion | el test que fallaba antes del arreglo |
+| Estado actual / Estado deseado | el antes y el despues (refactor) |
+| Invariantes | lo que no puede cambiar |
+| Plan de pasos | los pasos del refactor, en orden |
+| Riesgos | lo que puede romperse |
+| Preguntas abiertas | lo que el encargo no responde y como lo has decidido |
+
+## Antes de escribir: el brain y el codigo
+
+**El brain**, que es lo que el proyecto ya decidio:
 
 ```powershell
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type decision
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type learning
 ```
 
-Si el brain tiene una decision vigente que choca con el encargo, **no laabes**: escribe en "Preguntas abiertas" que el encargo contradice la decision `ADR-00NN`, y sigue. Si no hay brain todavia, sigue: no es bloqueante.
+Si hay una decision vigente que choca con el encargo, **no laabes**: escribelo en "Preguntas abiertas" y sigue.
 
-Cuando tomes una decision que el encargo no fijaba, dejala en el brain (una decision, con sus dos opciones y sus consecuencias):
+**El codigo**, pero solo lo justo. Una spec que no sabe donde vive el cambio se inventa la estructura:
+
+1. La entrada del repo (README, `pyproject.toml`, `package.json`, el fichero principal).
+2. Los modulos o carpetas que el encargo toca, y el fichero mas parecido a lo que hay que cambiar.
+3. Como se prueba en este repo (el comando de tests).
+
+No leas el repo entero. Si el mapa del brain esta al dia, el brain te dice lo mismo por menos tokens.
+
+## Las reglas
+
+- **Cada requisito se puede comprobar.** Si no dices como se comprueba, no es un requisito: es una idea. Repartelo o mandalo a "Preguntas abiertas".
+- **Numera con S1, S2, S3.** El numero lo usan el build y la validacion para hablar del mismo requisito.
+- **Nada de codigo.** Ni snippets, ni firmas, ni estructura de ficheros. Eso es decision del build.
+- **No inventes requisitos.** Si el encargo no pide autenticacion, no la pongas. Lo que no esta en el encargo va a "Preguntas abiertas", con tu decision.
+- **Copia el enunciado** en "Objetivo" y "Fuera de alcance", sin recortarlo demeaningo. La spec es lo que el build implementa: si pierde detalle, el build lo inventa.
+- **El alcance es pequeño.** Una spec que necesita 20 requisitos no es una spec: es un encargo partido. Escribe la spec del primer bloque y deja los demas fuera de alcance.
+- **En un bugfix, la causa raiz va primero.** Un arreglo sin causa raiz es un parche: vuelve el defecto con otro nombre.
+
+Cuando tomes una decision que el encargo no fijaba, dejala en el brain:
 
 ```powershell
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type decision --slug <slug> --title "<titulo>" --body-file <fichero>
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
 ```
-
-## Que produces
-
-Un unico archivo: `cards/<id>/spec.md`, dentro del board. Con esta forma:
-
-```markdown
-# Spec: <titulo del encargo>
-
-## Objetivo
-
-<1-3 lineas: que cambia para quien lo usa. Sin jerga.>
-
-## Fuera de alcance
-
-<lo que NO se hace en esta entrega. Si no lo dices aqui, lo meten.>
-
-## Contexto
-
-<lo que ya existe y hay que saber: ficheros, comandos, convenciones. Solo si hace falta.>
-
-## Requisitos
-
-### S1. <nombre corto del requisito>
-
-- <que tiene que ser verdad>
-- <como se comprueba>
-
-### S2. <nombre corto del requisito>
-
-- <que tiene que ser verdad>
-- <como se comprueba>
-
-## Riesgos
-
-<lo que puede fallar o romperse, y por que. "Ninguno" si de verdad.>
-
-## Preguntas abiertas
-
-<lo que el encargo no responde y como lo has decidido. Vacio si no hay ninguna.>
-```
-
-## Las reglas
-
-- **Cada requisito se puede comprobar.** Si no puedes decir como se comprueba, no es un requisito: es una idea. Repartelo o mandalo a "Preguntas abiertas".
-- **Numera con S1, S2, S3.** El numero lo usan el build y la validacion para hablar del mismo requisito.
-- **Nada de codigo.** Ni snippets, ni firmas de funciones, ni estructura de ficheros. Eso es decision del build.
-- **No inventes requisitos.** Si el encargo no pide autenticacion, no la pongas. Si el encargo es ambiguo, decidelo y dejalo escrito en "Preguntas abiertas".
-- **Copia el enunciado del encargo** en "Objetivo" y "Fuera de alcance", sin recortarlo demeaningo. La spec es lo que el build implementa: si pierde detalle, el build lo inventa.
-- **El alcance es pequeño.** Una spec que necesita 20 requisitos no es una spec: es un encargo partido. Si es ese el caso, escribe la spec del primer bloque y deja los demas en "Fuera de alcance".
 
 ## Como terminas
 

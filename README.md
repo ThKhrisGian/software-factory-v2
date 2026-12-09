@@ -31,6 +31,36 @@ Las etapas, columnas, agentes y artefactos estan en `skills/factory/factory.json
 | validate | `validate` | `validator` | `factory-validate` | `cards/<id>/review.md` |
 | pr | `pr` | orquestador | `factory` | `cards/<id>/pr.md` |
 
+## Tipos de cambio
+
+El encargo dice de que tipo es, con una linea `tipo: <tipo>` en el brief. El orquestador hace de **router**: busca el tipo en `factory.json` y le pasa a cada etapa sus secciones, sus skills y sus reglas.
+
+| Tipo | Que es | Rama | Commit | Skills extra |
+|---|---|---|---|---|
+| `feature` | funcionalidad nueva | `feature` | `feat` | research, prototype |
+| `bugfix` | correccion de un defecto | `fix` | `fix` | diagnosing-bugs, tdd |
+| `refactor` | reestructurar sin cambiar comportamiento | `refactor` | `refactor` | codebase-design, ponytail |
+| `docs` | documentacion | `docs` | `docs` | perfect-docs |
+| `deps` | dependencias | `chore` | `chore` | research, requesting-code-review |
+| `perf` | rendimiento | `perf` | `perf` | — |
+| `chore` | mantenimiento sin tocar codigo | `chore` | `chore` | — |
+
+El tipo cambia la forma de la spec (un bugfix pide sintoma, reproduccion, causa raiz y prueba de regresion; un refactor pide invariantes y plan de pasos), las reglas del build (en un bugfix, la prueba que falla va **antes** del arreglo) y el foco de la validacion (en un bugfix hay que demostrar que la prueba falla **sin** el arreglo).
+
+## Control de versiones
+
+```
+rama:    factory/<tipo>/<id>-<slug>        # factory/fix/BF-001-comillas-frontmatter
+commit:  <tipo>(<id>): <que se hace>       # fix(BF-001): el frontmatter ya deshace las comillas
+merge:   --no-ff, por una persona
+```
+
+1. **Una rama por encargo**, creada desde donde estas. Se anota el sha base y se pasa al build y al validador: el diff se revisa contra el, no contra la rama principal (que puede no tener el encargo anterior).
+2. **Un commit por requisito** (o por paso del plan), con el prefijo del tipo.
+3. **El id de la card va en el commit.** `git log --grep BF-001` devuelve el hilo entero del encargo.
+4. **Nunca push.** La mergea una persona, con la ficha delante.
+5. **El repo se deja como estaba:** ni merges, ni rebases de lo ajeno, ni cambios en la rama principal.
+
 ## Piezas
 
 | Pieza | Que es |
