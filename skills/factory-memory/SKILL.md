@@ -138,16 +138,16 @@ Antes de decidir, lee. Antes de escribir, comprueba que no estas duplicando un r
 
 ## Quien escribe y quien lee
 
-| Etapa | Consulta antes de decidir | Propone guardar |
+**El brain lo escribe el orquestador.** Nadie mas: las etapas consultan y dan su informe, y el orquestador decide que va al brain y lo escribe con los scripts.
+
+| Etapa | Consulta antes de decidir | Que da |
 |---|---|---|
-| orquestador | `decision`, `architecture` | decide que va ahi: lo escribe (el unico escritor) |
-| spec | `decision`, `architecture` | un gotcha o un patron del repo |
-| build | `decision`, `architecture`, `learning` | un gotcha o un patron del repo |
-| validate | `decision`, `learning` | un defecto con causa raiz |
+| orquestador | `decision`, `architecture` | decide que va al brain: lo escribe (el unico escritor) |
+| spec | `decision`, `architecture` | un gotcha o un patron del repo, en su informe |
+| build | `decision`, `architecture`, `learning` | un gotcha o un patron del repo, en su informe |
+| validate | `decision`, `learning` | un defecto con causa raiz, en su informe |
 
-**Solo el orquestador escribe.** Las etapas consultan y proponen en su informe; el orquestador decide si va al brain y lo escribe con los scripts.
-
-Una etapa que **solo se ejecuto** no propone nada. Proponer no es parte del informe: el informe nombra el hecho, como se comprueba y por que importa, y el orquestador decide.
+Una etapa que **solo se ejecuto** no da nada que guardar. Lo que da no es un añadido al informe: es contenido, el hecho, como se comprueba y por que importa.
 
 ## Reglas
 
@@ -157,7 +157,7 @@ Una etapa que **solo se ejecuto** no propone nada. Proponer no es parte del info
 - **Una decision de arquitectura se guarda siempre.** Sin mirar lo cara que sea de revertir. Si toca la forma del sistema, va al brain. Lo que no se guarda es lo trivial, no lo importante.
 - **Las decisiones de arquitectura las decide el humano con el orquestador.** Las etapas las aplican y, si les falta una, la piden: no la deciden.
 - **La arquitectura del repo esta escrita, o no se despacha nada.** El mapa vivo (`architecture`) no es un extra: sin el, las etapas van a ciegas. Lo mantiene el orquestador.
-- **El brain tiene un solo escritor: el orquestador.** Las etapas consultan y proponen; el orquestador decide que va ahi y lo escribe.
+- **El brain tiene un solo escritor: el orquestador.** Las etapas consultan y dan su informe; el orquestador decide que va ahi y lo escribe.
 - **Un record para una decision trivial es tramite.** Escribe solo si la decision es cara de revertir o si el futuro va a preguntar "por que lo hicimos asi".
 - **Evidencia, no afirmaciones.** Un record dice que se hizo y que costo. "Hecho" necesita evidencia.
 - **No inventes un record.** Sin evidencia no hay record: di que no lo has encontrado.

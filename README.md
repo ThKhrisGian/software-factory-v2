@@ -79,6 +79,7 @@ merge:   --no-ff, por una persona
 
 | Pieza | Que es |
 |---|---|
+| `agents/orchestrator.md` | agente principal: el que despacha las etapas y escribe el brain |
 | `agents/spec-writer.md` | subagente que escribe la especificacion |
 | `agents/builder.md` | subagente que implementa la spec en la rama |
 | `agents/validator.md` | subagente que valida y da el veredicto |
@@ -93,6 +94,20 @@ merge:   --no-ff, por una persona
 | `install.py` | instala agentes y skills en el agente |
 
 La factory depende del tool del board (`board.py`, instalado global). El board es la memoria y el unico escritor del frontmatter.
+
+### Donde vive cada regla
+
+El alma de un agente son sus dos ficheros: su definicion (`agents/<rol>.md`, en ingles: quien es, que hace, que artefacto da, que no toca) y su metodo (`skills/factory-<etapa>/SKILL.md`: el brain, el board, las pruebas, los comandos). Los dos se leen al empezar, antes de que el agente decida nada.
+
+| Regla | Donde se cumple |
+|---|---|
+| El brain lo escribe el orquestador | `skills/factory/SKILL.md` (el unico que tiene el metodo de escritura) |
+| No se despacha nada sin mapa | `skills/factory/SKILL.md` |
+| Los cambios de arquitectura los decide el humano con el orquestador | `skills/factory/SKILL.md` |
+| Una etapa que necesita una decision bloquea la card y falla el run | `skills/factory-<etapa>/SKILL.md` (el mecanismo) + `agents/<rol>.md` (la orden) |
+| Las reglas de transicion las aplica el tool | `skills/factory/board.template.json` |
+
+Ni `AGENTS.md` ni este README son el sitio donde se cumple una regla: son el sitio donde se documenta.
 
 ## Instalar
 
@@ -161,13 +176,13 @@ Un repo, un brain. Vive **en el repo** para que viaje con el codigo, se versione
 
 Las tres etapas lo consultan **antes de decidir**:
 
-| Etapa | Consulta | Propone guardar |
+| Etapa | Consulta | Que da en su informe |
 |---|---|---|
 | spec | `decision`, `architecture` | un gotcha o un patron del repo |
 | build | `decision`, `architecture`, `learning` | un gotcha o un patron del repo |
 | validate | `decision`, `learning` | un defecto con causa raiz |
 
-**El brain tiene un solo escritor: el orquestador.** Las etapas consultan y proponen en su informe; el orquestador decide si va al brain y lo escribe. Lo que no aprueba, no entra.
+**El brain tiene un solo escritor: el orquestador.** Las etapas consultan y dan su informe; el orquestador decide que va al brain y lo escribe. Lo que no aprueba, no entra.
 
 **La arquitectura ya esta decidida: la usamos.** Cambiarla no es cosa del agente: es una decision del **humano con el orquestador**. Y toda decision de arquitectura se guarda como ADR, sin mirar lo cara que sea de revertir. Es decision de arquitectura lo que cambia modulos, contratos publicos, formato de datos persistidos, donde vive el estado, dependencias, git/CI o los limites del repo.
 
@@ -181,7 +196,7 @@ La regla es exigible, no una buena intencion:
 4. Cada ADR declarado tiene que **existir** en el brain: el validador lo comprueba con `memory_query.py --id`.
 5. El validador mira el diff y pregunta si el cambio **cambia la forma del sistema**. Si si y no hay un ADR que lo cubra, es un FAIL: no lo arregla, lo reporta.
 6. Ni la spec ni el build deciden arquitectura: si necesitan una, lo dicen y paran.
-7. El brain lo escribe solo el orquestador: las etapas proponen, el decide que entra.
+7. El brain lo escribe solo el orquestador: las etapas dan su informe, el decide que entra.
 8. El tool aplica las reglas de transicion: `board.json` las declara y `board.py` las comprueba al mover la card. Con la regla de la plantilla, **no se pasa de spec a build si la spec declara un ADR que no existe en el brain**:
    ```json
    "gates": {"spec->build": {"type": "adr_links", "artifact": "spec.md",

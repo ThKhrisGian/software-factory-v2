@@ -25,9 +25,10 @@ Estas reglas no son opiniones: son lo que hace que la linea funcione. Si tocas a
 11. **Git: una rama por encargo, un commit por requisito, el id de la card en el commit, nunca push.** La politica entera esta en `factory.json` (`git`).
 12. **La arquitectura ya esta decidida: la usamos.** Un cambio de arquitectura lo decide el **humano con el orquestador** (el orquestador prepara las alternativas, el humano elige, el orquestador escribe el ADR) y se guarda siempre: modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI, limites del repo. Las etapas aplican y piden; no deciden.
 13. **No se despacha nada sin entender la arquitectura.** El brain tiene que describir el repo (mapa vivo); si no, el orquestador lo escribe antes de despachar.
-14. **El brain tiene un solo escritor: el orquestador.** Las etapas consultan el brain y proponen en su informe; el orquestador decide que va ahi y lo escribe.
+14. **El brain tiene un solo escritor: el orquestador.** Las etapas consultan el brain y dan su informe; el orquestador decide que va ahi y lo escribe.
 15. **Una etapa que necesita una decision bloquea la card y falla el run.** No termina en `ok` con una pregunta suelta en el artefacto: el mecanismo es `block --kind needs_decision` + `finish --outcome failed`, y lo resuelve el orquestador con `answer` (ADR-0013).
 16. **Las reglas de transicion las aplica el tool.** `board.json` declara las reglas por transicion (por ejemplo: no se pasa de spec a build si la spec declara un ADR que no existe en el brain) y `board.py` las comprueba al mover. Una regla que solo esta en las skills es una regla que depende de la atencion (ADR-0014).
+17. **Cada regla va donde la lee el agente que tiene que cumplirla.** El alma de un agente son sus dos ficheros: su definicion (`agents/<rol>.md`, en ingles) y su metodo (`skills/factory-<etapa>/SKILL.md`). Las reglas del brain, del mapa y de la decision humana se dan como ordenes ahi, no como avisos en un documento que se lee una vez (ADR-0015). El README y este fichero los documentan; no los cumplen.
 
 ## Como se prueba
 
@@ -46,6 +47,7 @@ Si algo de eso falla, el fallo esta en una skill o en un agent. No metas un parc
 
 - Español, sin adornos. Frases cortas.
 - Comentarios y docs en el idioma del repo. Codigo, rutas, comandos y nombres de campo en ingles.
+- Los `agents/*.md` van en ingles: son el alma del agente, y se leen en un runtime que no es el repo.
 - Nada de dependencias: la factory usa el tool del board y poco mas.
 
 ## Donde esta cada cosa
@@ -56,7 +58,7 @@ Si algo de eso falla, el fallo esta en una skill o en un agent. No metas un parc
 | El pipeline | `skills/factory/factory.json` |
 | El metodo de cada etapa | `skills/factory-{spec,build,validate}/SKILL.md` |
 | El brain y sus scripts | `skills/factory-memory/SKILL.md`, `skills/factory-memory/scripts/` |
-| Quien ejecuta cada etapa | `agents/*.md` |
+| Quien es cada agente | `agents/*.md` (en ingles) |
 | El board de ejemplo | `skills/factory/board.template.json` |
 | El envoltorio por repo | `<repo>/.factory/{memory,board}/` |
 | La instalacion | `install.py` |

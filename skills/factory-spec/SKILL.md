@@ -58,6 +58,7 @@ No leas el repo entero. Si el mapa del brain esta al dia, el brain te dice lo mi
 
 ## Las reglas
 
+- **No tocas el frontmatter de la card** ni los ficheros del board (`board.json`, `events/`). Escribes un unico artefacto: `cards/<id>/spec.md`.
 - **Cada requisito se puede comprobar.** Si no dices como se comprueba, no es un requisito: es una idea. Repartelo o mandalo a "Preguntas abiertas".
 - **Numera con S1, S2, S3.** El numero lo usan el build y la validacion para hablar del mismo requisito.
 - **Nada de codigo.** Ni snippets, ni firmas, ni estructura de ficheros. Eso es decision del build.
@@ -66,7 +67,7 @@ No leas el repo entero. Si el mapa del brain esta al dia, el brain te dice lo mi
 - **El alcance es pequeño.** Una spec que necesita 20 requisitos no es una spec: es un encargo partido. Escribe la spec del primer bloque y deja los demas fuera de alcance.
 - **En un bugfix, la causa raiz va primero.** Un arreglo sin causa raiz es un parche: vuelve el defecto con otro nombre.
 
-Lo que descubras del repo que no esta escrito (un gotcha, una trampa, una convencion) **lo dices en tu informe**: el hecho, como se comprueba y por que importa. El orquestador decide si va al brain y lo escribe: tu no escribes en el brain.
+Lo que descubras del repo que no esta escrito (un gotcha, una trampa, una convencion) **lo dices en tu informe**: el hecho, como se comprueba y por que importa.
 
 ## Decisiones de arquitectura
 

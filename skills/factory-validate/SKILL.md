@@ -44,6 +44,7 @@ Un unico archivo: `cards/<id>/review.md`, dentro del board.
 
 ## Las reglas
 
+- **No tocas el frontmatter de la card** ni los ficheros del board (`board.json`, `events/`). Escribes un unico artefacto: `cards/<id>/review.md`.
 - **PASS solo con evidencia.** Un requisito no esta PASS porque "el codigo lo parece". PASS quiere decir: lo has ejecutado y lo has visto.
 - **Ejecuta las pruebas.** Si el repo tiene tests, correlos. Si no hay, dilo: no inventes un PASS.
 - **Reproductor es obligatorio en un FAIL.** Un defecto sin como reproducirlo no sirve: quien lo arregla no puede empezar.
@@ -74,7 +75,7 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type learning
 ```
 
-Un defecto con causa raiz que el repo no tenia registrada, **lo reportas**: el defecto, como se reproduce y por que paso. Lo pones en "Defectos" y lo dices en tu informe. El orquestador decide si va al brain y lo escribe: tu no escribes en el brain.
+Un defecto con causa raiz que el repo no tenia registrada, **lo reportas**: el defecto, como se reproduce y por que paso. Lo pones en "Defectos" y lo dices en tu informe.
 
 ## Las decisiones de arquitectura
 

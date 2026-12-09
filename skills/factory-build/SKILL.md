@@ -45,6 +45,28 @@ Implementas la especificacion en el repo, en la rama que te dan. Escribes codigo
 <los ADR que el orquestador te dio y tu aplicaste, o "ninguna">
 ```
 
+## Antes de escribir: la rama y el brain
+
+**La rama**, primero: comprueba que estas en la rama que te dio el brief, antes de escribir nada:
+
+```powershell
+git -C "<repo>" branch --show-current
+```
+
+Si no es la del encargo, no empieces: dilo y paras.
+
+**El brain**, que es lo que el proyecto ya decidio:
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type decision
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type architecture
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type learning
+```
+
+Si una decision vigente choca con el encargo, **no laabes**: lo dices en el handoff ("Fuera de alcance") y lo reportas.
+
+Lo que descubras del repo que no esta escrito (un gotcha, una trampa, una convencion) **lo dices en tu informe**: el hecho, como se comprueba y por que importa. Va en el handoff, en "Notas para quien revisa".
+
 ## Las reglas
 
 Tu brief te dice **las reglas de esta etapa para este tipo de cambio**. Se aplican ademas estas, que son de todos los tipos:
