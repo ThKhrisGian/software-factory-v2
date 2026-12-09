@@ -25,6 +25,7 @@ Estas reglas no son opiniones: son lo que hace que la linea funcione. Si tocas a
 11. **Git: una rama por encargo, un commit por requisito, el id de la card en el commit, nunca push.** La politica entera esta en `factory.json` (`git`).
 12. **La arquitectura ya esta decidida: la usamos.** Un cambio de arquitectura lo decide el **humano con el orquestador** (el orquestador prepara las alternativas, el humano elige, el orquestador escribe el ADR) y se guarda siempre: modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI, limites del repo. Las etapas aplican y piden; no deciden.
 13. **No se despacha nada sin entender la arquitectura.** El brain tiene que describir el repo (mapa vivo); si no, el orquestador lo escribe antes de despachar.
+14. **El brain tiene un solo escritor: el orquestador.** Las etapas consultan el brain y proponen en su informe; el orquestador decide que va ahi y lo escribe.
 
 ## Como se prueba
 

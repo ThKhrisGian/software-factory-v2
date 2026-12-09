@@ -74,12 +74,7 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type learning
 ```
 
-Un defecto con causa raiz que el repo no tenia registrada se deja escrito, para que no se repita:
-
-```powershell
-python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type learning --slug <slug> --body "<el defecto, como se reproduce, por que paso>"
-python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
-```
+Un defecto con causa raiz que el repo no tenia registrada, **lo reportas**: el defecto, como se reproduce y por que paso. Lo pones en "Defectos" y lo dices en tu informe. El orquestador decide si va al brain y lo escribe: tu no escribes en el brain.
 
 ## Las decisiones de arquitectura
 

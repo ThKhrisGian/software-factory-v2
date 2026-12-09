@@ -34,7 +34,7 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type learning
 ```
 
-Lo que aprendas de verdad se deja en el brain (`memory_save.py --type learning`): un gotcha, una convencion del repo, una trampa. La siguiente tarea tropieza con lo mismo si no lo dejas.
+Lo que aprendas de verdad **lo dices en tu informe**: un gotcha, una convencion del repo, una trampa, con el hecho y como se comprueba. El orquestador decide si va al brain y lo escribe: tu no escribes en el brain.
 
 **Las decisiones de arquitectura las decide el humano con el orquestador**, no tu. Si durante el build necesitas una que no te dieron en el brief, **paras**: outcome `failed` y dices que decision falta. No la decides tu ni escribes el ADR.
 

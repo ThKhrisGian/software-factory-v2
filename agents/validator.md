@@ -33,7 +33,7 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type learning
 ```
 
-Un defecto con causa raiz que el repo no tenia registrada se deja en el brain (`memory_save.py --type learning`).
+Un defecto con causa raiz que el repo no tenia registrada **lo reportas**: en "Defectos" y en tu informe (el defecto, como se reproduce, por que paso). El orquestador decide si va al brain y lo escribe: tu no escribes en el brain.
 
 Ademas comprueba las decisiones de arquitectura de la spec:
 

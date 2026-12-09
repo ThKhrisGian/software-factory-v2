@@ -66,12 +66,7 @@ No leas el repo entero. Si el mapa del brain esta al dia, el brain te dice lo mi
 - **El alcance es pequeño.** Una spec que necesita 20 requisitos no es una spec: es un encargo partido. Escribe la spec del primer bloque y deja los demas fuera de alcance.
 - **En un bugfix, la causa raiz va primero.** Un arreglo sin causa raiz es un parche: vuelve el defecto con otro nombre.
 
-Lo que descubras del repo que no esta escrito (un gotcha, una trampa, una convencion) lo dejas como learning:
-
-```powershell
-python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type learning --slug <slug> --body "<el hecho, como se comprueba, por que importa>"
-python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
-```
+Lo que descubras del repo que no esta escrito (un gotcha, una trampa, una convencion) **lo dices en tu informe**: el hecho, como se comprueba y por que importa. El orquestador decide si va al brain y lo escribe: tu no escribes en el brain.
 
 ## Decisiones de arquitectura
 

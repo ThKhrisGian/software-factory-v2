@@ -147,11 +147,13 @@ Un repo, un brain. Vive **en el repo** para que viaje con el codigo, se versione
 
 Las tres etapas lo consultan **antes de decidir**:
 
-| Etapa | Consulta | Escribe cuando |
+| Etapa | Consulta | Propone guardar |
 |---|---|---|
-| spec | `decision`, `architecture` | decide algo de arquitectura, o algo que el encargo no fijaba |
-| build | `decision`, `architecture`, `learning` | decide algo de arquitectura, o descubre un gotcha del repo |
-| validate | `decision`, `learning` | un defecto revela que faltaba una decision de arquitectura |
+| spec | `decision`, `architecture` | un gotcha o un patron del repo |
+| build | `decision`, `architecture`, `learning` | un gotcha o un patron del repo |
+| validate | `decision`, `learning` | un defecto con causa raiz |
+
+**El brain tiene un solo escritor: el orquestador.** Las etapas consultan y proponen en su informe; el orquestador decide si va al brain y lo escribe. Lo que no aprueba, no entra.
 
 **La arquitectura ya esta decidida: la usamos.** Cambiarla no es cosa del agente: es una decision del **humano con el orquestador**. Y toda decision de arquitectura se guarda como ADR, sin mirar lo cara que sea de revertir. Es decision de arquitectura lo que cambia modulos, contratos publicos, formato de datos persistidos, donde vive el estado, dependencias, git/CI o los limites del repo.
 
@@ -165,6 +167,7 @@ La regla es exigible, no una buena intencion:
 4. Cada ADR declarado tiene que **existir** en el brain: el validador lo comprueba con `memory_query.py --id`.
 5. El validador mira el diff y pregunta si el cambio **cambia la forma del sistema**. Si si y no hay un ADR que lo cubra, es un FAIL: no lo arregla, lo reporta.
 6. Ni la spec ni el build deciden arquitectura: si necesitan una, lo dicen y paran.
+7. El brain lo escribe solo el orquestador: las etapas proponen, el decide que entra.
 
 La ficha de la PR lista los ADR: quien mergea ve la decision antes de aprobar.
 

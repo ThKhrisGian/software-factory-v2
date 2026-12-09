@@ -31,7 +31,7 @@ Antes de escribir, consulta lo que el proyecto ya decidio:
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --type decision
 ```
 
-Si una decision vigente choca con el encargo, no laabes: lo dices en "Preguntas abiertas". Si tomas una decision que el encargo no fijaba, la dejas en el brain con `memory_save.py --type decision`.
+Si una decision vigente choca con el encargo, no laabes: lo dices en "Preguntas abiertas". Lo que descubras y merezca quedarse escrito (un gotcha, una trampa del repo), lo dices en tu informe: el orquestador decide si va al brain y lo escribe. Tu no escribes en el brain.
 
 **Las decisiones de arquitectura las decide el humano con el orquestador**, no tu: tu aplicas las que van en tu brief y las declaras en la seccion "Decisiones de arquitectura" de la spec. Si al leer el codigo ves que falta una decision de arquitectura y el brief no la cubre, **no la decidas**: la pones en "Preguntas abiertas" y lo dices en tu informe. El orquestador la consulta al humano, escribe el ADR y te re-despacha.
 
