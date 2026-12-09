@@ -153,17 +153,18 @@ Las tres etapas lo consultan **antes de decidir**:
 | build | `decision`, `architecture`, `learning` | decide algo de arquitectura, o descubre un gotcha del repo |
 | validate | `decision`, `learning` | un defecto revela que faltaba una decision de arquitectura |
 
-**Toda decision de arquitectura se guarda, siempre**, y **las toma el orquestador**: sin mirar lo cara que sea de revertir. Es decision de arquitectura lo que cambia modulos, contratos publicos, formato de datos persistidos, donde vive el estado, dependencias, git/CI o los limites del repo.
+**La arquitectura ya esta decidida: la usamos.** Cambiarla no es cosa del agente: es una decision del **humano con el orquestador**. Y toda decision de arquitectura se guarda como ADR, sin mirar lo cara que sea de revertir. Es decision de arquitectura lo que cambia modulos, contratos publicos, formato de datos persistidos, donde vive el estado, dependencias, git/CI o los limites del repo.
 
-El orquestador decide antes de despachar la spec: lee el brain (decisiones vigentes y mapa vivo), escribe el ADR y pasa los ids en el brief. Las etapas aplican las decisiones; si les falta una, la piden y paran.
+**No se despacha nada sin entender la arquitectura.** El orquestador lee el brain antes de despachar: las decisiones vigentes y el mapa vivo. Si el mapa no existe o no describe el repo, lo escribe antes, leyendo lo justo del repo. Sin mapa, la etapa va a ciegas.
 
 La regla es exigible, no una buena intencion:
 
-1. El orquestador toma las decisiones que el encargo deja abiertas y escribe sus ADR; los ids van en el brief.
-2. La spec lleva siempre una seccion **"Decisiones de arquitectura"** con esos ids. "Ninguna" necesita justificacion.
-3. Cada ADR declarado tiene que **existir** en el brain: el validador lo comprueba con `memory_query.py --id`.
-4. El validador mira el diff y pregunta si el cambio **cambia la forma del sistema**. Si si y no hay un ADR que lo cubra, es un FAIL: no lo arregla, lo reporta.
-5. Ni la spec ni el build deciden arquitectura: si necesitan una, lo dicen y paran, y el orquestador la toma.
+1. El orquestador lee el brain y se asegura de que el mapa de arquitectura existe y describe el repo.
+2. Lo que el encargo deja abierto se lo pregunta al humano, con alternativas a mano. El humano decide; el orquestador escribe el ADR.
+3. La spec lleva siempre una seccion **"Decisiones de arquitectura"** con esos ids. "Ninguna" necesita justificacion.
+4. Cada ADR declarado tiene que **existir** en el brain: el validador lo comprueba con `memory_query.py --id`.
+5. El validador mira el diff y pregunta si el cambio **cambia la forma del sistema**. Si si y no hay un ADR que lo cubra, es un FAIL: no lo arregla, lo reporta.
+6. Ni la spec ni el build deciden arquitectura: si necesitan una, lo dicen y paran.
 
 La ficha de la PR lista los ADR: quien mergea ve la decision antes de aprobar.
 

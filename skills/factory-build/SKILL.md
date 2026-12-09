@@ -55,7 +55,7 @@ Tu brief te dice **las reglas de esta etapa para este tipo de cambio**. Se aplic
 - **No tocas el frontmatter de la card** ni los ficheros del board. Escribes codigo en el repo y un artefacto en `cards/<id>/`.
 - **No tocas el `git` mas alla de la rama.** No mergeas, no rebases lo que no es tuyo, no cambies la rama principal, no hagas push.
 - **Menos es mas.** Si hay dos formas de resolverlo, elige la que deja menos codigo y menos Tests que mantener. El cambio mas pequeno que resuelve el encargo es el que se revisa bien.
-- **No decides arquitectura.** Las decisiones de arquitectura las toma el orquestador y te las da en el brief. Si durante el build necesitas una que no te dieron (cambia modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI o limites del repo), **paras**: outcome `failed`, y en "Fuera de alcance" dices que decision falta. El orquestador la toma, escribe el ADR y te re-despacha.
+- **No decides arquitectura.** Las decisiones de arquitectura las decide el humano con el orquestador, y te las dan en el brief. Si durante el build necesitas una que no te dieron (cambia modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI o limites del repo), **paras**: outcome `failed`, y en "Fuera de alcance" dices que decision falta. El orquestador la consulta al humano, escribe el ADR y te re-despacha.
 
 ## Lo que cambia por tipo
 

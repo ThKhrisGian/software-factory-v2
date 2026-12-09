@@ -52,27 +52,40 @@ Si el brief no dice tipo, es `feature`. Si dice un tipo que no existe, paras y l
 
 Tu eres el **router**: lees el tipo en `factory.json` y lo metes en el brief de cada etapa. La etapa no lee el JSON: recibe sus secciones, sus skills y sus reglas en el prompt. Asi el metodo esta en la skill y los datos en el JSON, y no se duplica nada.
 
+## Antes de despachar: entender la arquitectura
+
+**No despachas ninguna etapa sin entender como es el repo.** Y no se entiende si no esta escrito: lo que cuenta es el brain.
+
+1. **Lee el brain**: `memory_query.py --root "<repo>" --type decision` y `--type architecture` (el mapa vivo: que hay, donde, como se prueba, que reglas sigue el repo).
+2. **Si el mapa no existe o no describe el repo, crealo antes de despachar.** No es un extra: sin el, la etapa construye a ciegas. Lee lo justo (la entrada del repo, los modulos, el comando de tests) y escribelo:
+   ```powershell
+   python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type architecture --body-file <fichero>
+   ```
+3. **Las decisiones vigentes son el estado del mundo.** Si el encargo las contradice, no las aplicas: lo dices y lo decides con el humano.
+
+El mapa vivo lo mantienes tu: lo actualizas al cerrar un encargo que cambia la forma del repo.
+
 ## Las decisiones de arquitectura
 
-**Las decisiones de arquitectura las tomas tu. Las etapas no deciden arquitectura.**
+**Ningun cambio de arquitectura se decide solo.** La arquitectura tecnologica de un repo ya esta decidida: la usamos, no la elegimos. Cambiarla es una decision del **humano con el orquestador**.
 
-Que es arquitectura: estructura de modulos, contratos publicos, formato de datos persistidos, donde vive el estado, dependencias, git/CI, y los limites del repo. Si el encargo toca eso, la decision es tuya.
+Que es arquitectura: estructura de modulos, contratos publicos, formato de datos persistidos, donde vive el estado, dependencias, git/CI, y los limites del repo.
 
-Por que tuya: tu eres el unico que ve el encargo entero, el brain y la linea. Dos etapas decidiendo por su cuenta se contradicen, y la segunda pisa a la primera sin saberlo.
+Tu rol: preparar la decision y aplicar la que se tome.
 
-El metodo:
-
-1. **Lee el brain antes de decidir.** `memory_query.py --root "<repo>" --type decision` y `--type architecture` (el mapa vivo dice como es el repo). Si el brain ya tiene la decision, la aplicas: no escribes un ADR nuevo.
-2. **Decide solo lo que el encargo deja abierto.** Si el encargo ya lo dice, no hay decision que tomar.
-3. **Escribe el ADR** (el script valida: dos opciones minimo, consecuencias en las dos direcciones):
+1. **Prepara**: que cambia, que alternativas hay, y que se rompe en cada caso. El ADR pide dos opciones minimo y las consecuencias en las dos direcciones.
+2. **Pregunta al humano** con esas alternativas a mano. El humano decide.
+3. **Escribe el ADR** que registra la decision tomada (el script valida antes de escribir):
    ```powershell
    python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type decision --slug <slug> --title "<titulo>" --body-file <fichero>
    python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
    ```
    Si la decision **supera** una vigente del brain, usa `--supersedes <id>`: la vieja queda como historia.
-4. **Pasa los ids en el brief** de la spec: `Decisiones de arquitectura (tomadas por el orquestador): ADR-0003, ADR-0004`. La spec los declara; el build los aplica; el validador los comprueba.
+4. **Pasa los ids en el brief** de la spec: `Decisiones de arquitectura (decididas con el humano): ADR-0003, ADR-0004`. La spec los declara; el build los aplica; el validador los comprueba.
 
-Si una etapa te dice que necesita una decision que no tiene, **la tomas tu**, escribes el ADR y la re-despachas en la misma columna. Las etapas no deciden: lo dicen y paran.
+Si una etapa te dice que necesita una decision que no tiene, **preparas las alternativas, preguntas al humano, escribes el ADR y la re-despachas** en la misma columna. Las etapas no deciden: lo dicen y paran.
+
+Tu no inventas decisiones de arquitectura. Si ni el encargo ni el brain cubren el caso, esta pendiente de decision humana, no es tuya.
 
 ## Control de versiones
 
@@ -138,7 +151,7 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
    La plantilla vive en la carpeta de esta skill (`board.template.json`).
 5. Tu **no tomas** la card: la toma el worker de cada etapa y la suelta al cerrar su run. Tu mueves columnas, lees artefactos y despachas.
 6. Crea la rama en el repo segun el tipo: `git -C "<repo>" switch -c factory/<tipo>/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella. **Anota el commit base antes de crearla** (`git -C "<repo>" rev-parse --short HEAD`): ese sha va en los briefs del build y del validador, porque el diff contra la rama principal puede mezclar encargos.
-7. **Decide la arquitectura del encargo** (ver la seccion de arriba): lees el brain, tomas las decisiones que el encargo deja abiertas, escribes sus ADR y anotas los ids. Es tuyo, no de las etapas.
+7. **Entiende la arquitectura y decide con el humano lo que el encargo deja abierto** (ver las dos secciones de arriba): lees el brain, te aseguras de que el mapa de arquitectura existe y describe el repo, preparas las alternativas de lo que el encargo deja abierto, preguntas al humano, escribes los ADR que salgan y anotas los ids.
 8. Mueve la card a la columna de la etapa y despachala. El brief lleva: el tipo, las secciones que pide ese tipo, las skills extra que carga, las reglas de esa etapa para ese tipo, los ids de las decisiones de arquitectura, y la base. Al terminar: lees su artefacto, coriges la sesion (`session <id> <sessionID del subagente>`) y mueves la card a la columna de la etapa siguiente.
 9. Escribe `cards/<id>/pr.md` (la ficha) y mueves la card a la columna `pr`. **Ahi se para: la mergea una persona.**
 10. `finish <id> --outcome ok --summary "..." --actor agent:orchestrator` para cerrar el run del encargo.
@@ -169,7 +182,7 @@ Rama: <rama>
 Rama base (sha): <sha>
 Artefacto que escribes: <ruta dentro del board>
 Brain: <repo>/.factory/memory/ (consulta decision y learning antes de decidir)
-Decisiones de arquitectura (tomadas por el orquestador): <ids, o "ninguna">
+Decisiones de arquitectura (decididas con el humano): <ids, o "ninguna">
 
 <Secciones que tiene que tener tu artefacto: <lista del tipo> + "Decisiones de arquitectura" (siempre)>
 <Reglas de tu etapa para este tipo: <lista del tipo>>
@@ -242,7 +255,8 @@ Si la validacion dio FAIL en algun requisito, la ficha lo dice con todas las let
 ## Reglas
 
 - **No mergeas.** Ni `git merge`, ni `git push`. La PR es local y la mergea una persona.
-- **Una decision de arquitectura va al brain, y la tomas tu.** Si el build toma una que no estaba en la spec, se escribe su ADR y se anota en la ficha de la PR. Lo que no se guarda, se pierde.
+- **Una decision de arquitectura va al brain, y la decides con el humano.** Tu preparas las alternativas, el humano decide, tu escribes el ADR. Si el build toma una que no estaba en la spec, se escribe su ADR y se anota en la ficha de la PR. Lo que no se guarda, se pierde.
+- **No despachas sin entender la arquitectura.** Si el brain no describe el repo, lo describes antes. Sin mapa, la etapa va a ciegas.
 - **No escribes el trabajo de una etapa.** Despachas; el subagente escribe su artefacto.
 - **No mueves la card a la columna terminal.** La mueve la persona.
 - **Un encargo, una rama.** Si la rama ya existe, la reutilizas.

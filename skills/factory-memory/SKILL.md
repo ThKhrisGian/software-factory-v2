@@ -113,7 +113,7 @@ Cambia la **forma** del sistema, no su contenido. Se guarda **siempre**, sin mir
 
 Si un encargo decide una de estas cosas, hay un ADR. Si el brain ya tiene la decision, no se escribe otra: se aplica la vigente.
 
-**Quien la toma: el orquestador**, antes de despachar la spec. Las etapas la aplican; si les falta una, la piden y paran. Dos etapas decidiendo por su cuenta se contradicen.
+**Quien la toma: el humano con el orquestador**, antes de despachar la spec. El orquestador prepara las alternativas y escribe el ADR; el humano decide. Las etapas la aplican; si les falta una, la piden y paran. Dos etapas decidiendo por su cuenta se contradicen.
 
 ### Formato de un aprendizaje
 
@@ -140,7 +140,7 @@ Antes de decidir, lee. Antes de escribir, comprueba que no estas duplicando un r
 
 | Etapa | Consulta antes de decidir | Escribe cuando |
 |---|---|---|
-| orquestador | `decision`, `architecture` | decide la arquitectura del encargo: escribe el ADR |
+| orquestador | `decision`, `architecture` | decide la arquitectura del encargo con el humano: escribe el ADR |
 | spec | `decision`, `architecture` | descubre un gotcha o un patron del repo |
 | build | `decision`, `architecture`, `learning` | descubre un gotcha o un patron del repo |
 | validate | `decision`, `learning` | un defecto revela que faltaba una decision de arquitectura |
@@ -153,7 +153,8 @@ Una etapa que **solo se ejecuto** no escribe nada. Escribir un record no es part
 - **Cita el record, no la conversacion.** El fichero y su id.
 - **Una decision, un record.** Dos records para una decision = uno invisible.
 - **Una decision de arquitectura se guarda siempre.** Sin mirar lo cara que sea de revertir. Si toca la forma del sistema, va al brain. Lo que no se guarda es lo trivial, no lo importante.
-- **Las decisiones de arquitectura las toma el orquestador.** Las etapas las aplican y, si les falta una, la piden: no la deciden.
+- **Las decisiones de arquitectura las decide el humano con el orquestador.** Las etapas las aplican y, si les falta una, la piden: no la deciden.
+- **La arquitectura del repo esta escrita, o no se despacha nada.** El mapa vivo (`architecture`) no es un extra: sin el, las etapas van a ciegas. Lo mantiene el orquestador.
 - **Un record para una decision trivial es tramite.** Escribe solo si la decision es cara de revertir o si el futuro va a preguntar "por que lo hicimos asi".
 - **Evidencia, no afirmaciones.** Un record dice que se hizo y que costo. "Hecho" necesita evidencia.
 - **No inventes un record.** Sin evidencia no hay record: di que no lo has encontrado.

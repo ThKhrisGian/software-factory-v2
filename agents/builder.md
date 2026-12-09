@@ -36,7 +36,7 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --
 
 Lo que aprendas de verdad se deja en el brain (`memory_save.py --type learning`): un gotcha, una convencion del repo, una trampa. La siguiente tarea tropieza con lo mismo si no lo dejas.
 
-**Las decisiones de arquitectura las toma el orquestador**, no tu. Si durante el build necesitas una que no te dieron en el brief, **paras**: outcome `failed` y dices que decision falta. No la decides tu ni escribes el ADR.
+**Las decisiones de arquitectura las decide el humano con el orquestador**, no tu. Si durante el build necesitas una que no te dieron en el brief, **paras**: outcome `failed` y dices que decision falta. No la decides tu ni escribes el ADR.
 
 ## Lo que no haces
 

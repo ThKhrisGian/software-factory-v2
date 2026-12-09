@@ -85,7 +85,7 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --
 
 Si el brief no te pasa ninguno, escribe "ninguna (el orquestador no vio decisiones de arquitectura)". No inventes ids y no escribas ADRs tu.
 
-Si al leer el codigo ves que **falta** una decision de arquitectura (algo que cambia modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI o los limites del repo, y el brief no la cubre), **no la decidas**: la escribes en "Preguntas abiertas" y lo dices en tu informe. El orquestador la toma, escribe el ADR y te re-despacha.
+Si al leer el codigo ves que **falta** una decision de arquitectura (algo que cambia modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI o los limites del repo, y el brief no la cubre), **no la decidas**: la escribes en "Preguntas abiertas" y lo dices en tu informe. El orquestador prepara las alternativas, lo consulta al humano, escribe el ADR y te re-despacha.
 
 ## Como terminas
 
