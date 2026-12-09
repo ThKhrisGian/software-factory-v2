@@ -20,11 +20,11 @@ Un encargo de bugfix y uno de refactor necesitan metodos distintos: uno escribe 
 
 - Un metodo unico para todos los encargos, con adaptaciones dentro del texto.
 - Que el agente elija el tipo leyendo el encargo.
-- Que el brief declare el tipo (`tipo: <tipo>`) y el router lo resuelva en `factory.json`.
+- Que el brief declare el tipo (`tipo: <tipo>`) y el router lo resuelva en `pipeline.json`.
 
 ## Decision Outcome
 
-Siete tipos: `feature`, `bugfix`, `refactor`, `docs`, `deps`, `perf`, `chore`. El brief lleva la linea `tipo: <tipo>`; el orquestador lo resuelve en `factory.json` y pasa al subagente las secciones de su spec, las reglas de su build y su validate, las skills extra, la rama y el prefijo de commit. Si el brief no dice tipo, es `feature`. Si dice un tipo que no existe, la factory para y lo dice: no lo inventa.
+Siete tipos: `feature`, `bugfix`, `refactor`, `docs`, `deps`, `perf`, `chore`. El brief lleva la linea `tipo: <tipo>`; el orquestador lo resuelve en `pipeline.json` y pasa al subagente las secciones de su spec, las reglas de su build y su validate, las skills extra, la rama y el prefijo de commit. Si el brief no dice tipo, es `feature`. Si dice un tipo que no existe, la factory para y lo dice: no lo inventa.
 
 ## Consequences
 

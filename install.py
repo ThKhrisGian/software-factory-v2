@@ -21,18 +21,21 @@ from pathlib import Path
 COLLECTION = Path(__file__).resolve().parent
 AGENTS_DIR = COLLECTION / "agents"
 SKILLS_DIR = COLLECTION / "skills"
+PIPELINES_DIR = COLLECTION / "pipelines"
 
 AGENTS = {
     "opencode": {
         "label": "OpenCode",
         "agents": "~/.config/opencode/agents",
         "skills": "~/.config/opencode/skills",
+        "pipelines": "~/.config/opencode/pipelines",
         "enabled": True,
     },
     "claude-code": {
         "label": "Claude Code",
         "agents": "~/.claude/agents",
         "skills": "~/.claude/skills",
+        "pipelines": "~/.claude/pipelines",
         "enabled": False,
     },
 }
@@ -57,6 +60,12 @@ def skill_dirs() -> list[Path]:
     return sorted(p for p in SKILLS_DIR.iterdir() if (p / "SKILL.md").is_file())
 
 
+def pipeline_dirs() -> list[Path]:
+    if not PIPELINES_DIR.is_dir():
+        return []
+    return sorted(p for p in PIPELINES_DIR.iterdir() if (p / "pipeline.json").is_file())
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--agent", default="")
@@ -73,11 +82,14 @@ def main() -> int:
         print("skills:")
         for path in skill_dirs():
             print(f"  {path.name:20} -> <agente>/skills/{path.name}/")
+        print("pipelines:")
+        for path in pipeline_dirs():
+            print(f"  {path.name:20} -> <agente>/pipelines/{path.name}/")
         print()
         print("destinos:")
         for name, info in sorted(AGENTS.items()):
             flag = "habilitado" if info.get("enabled") else "apagado"
-            print(f"  {name:12} {flag:11} {expand(info['agents'])} | {expand(info['skills'])}")
+            print(f"  {name:12} {flag:11} {expand(info['agents'])} | {expand(info['skills'])} | {expand(info['pipelines'])}")
         return 0
 
     targets = []
@@ -121,10 +133,26 @@ def main() -> int:
                 shutil.rmtree(destination)
             shutil.copytree(path, destination)
             print(f"  {path.name:20} -> {name:12} {destination}/")
+        pipelines_target = expand(info["pipelines"])
+        for path in pipeline_dirs():
+            destination = pipelines_target / path.name
+            if args.uninstall:
+                if destination.is_dir():
+                    shutil.rmtree(destination)
+                    print(f"  quitado {name:12} {destination}")
+                continue
+            if args.dry_run:
+                print(f"  {path.name:20} -> {name:12} {destination}/")
+                continue
+            pipelines_target.mkdir(parents=True, exist_ok=True)
+            if destination.exists():
+                shutil.rmtree(destination)
+            shutil.copytree(path, destination)
+            print(f"  {path.name:20} -> {name:12} {destination}/")
 
     print()
     print("La factory se lanza con la skill `factory`. El board es la memoria:")
-    print("el tool global board.py, y un board con las columnas de examples/board.json.")
+    print("el tool global board.py, y un board con las columnas de la pipeline.")
     return 0
 
 

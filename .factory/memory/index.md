@@ -12,7 +12,7 @@ Derivado de los registros en disco. Se regenera con `memory_index.py`; no se edi
 
 | id | titulo | status | fecha | ruta |
 |---|---|---|---|---|
-| 0001 | El pipeline de la factory vive en datos (factory.json) | accepted | 2026-12-08 | `decision/0001-pipeline-como-dato.md` |
+| 0001 | El pipeline de la factory vive en datos (factory.json) | superseded by ADR-0016 | 2026-12-08 | `decision/0001-pipeline-como-dato.md` |
 | 0002 | El board y el brain viven dentro del repo (.factory/) | accepted | 2026-12-08 | `decision/0002-board-y-brain-en-el-repo.md` |
 | 0003 | Git local: una rama por encargo, un commit por requisito, nunca push | accepted | 2026-12-08 | `decision/0003-git-local-una-rama-por-encargo.md` |
 | 0004 | Un tipo de cambio por encargo, resuelto desde el brief | accepted | 2026-12-08 | `decision/0004-un-tipo-de-cambio-por-encargo.md` |
@@ -27,6 +27,7 @@ Derivado de los registros en disco. Se regenera con `memory_index.py`; no se edi
 | 0013 | Una etapa que necesita una decision bloquea la card y falla el run | accepted | 2026-12-08 | `decision/0013-una-etapa-que-necesita-una-decision-bloquea-la-card.md` |
 | 0014 | Las reglas de transicion las aplica el tool, y la regla vive en board.json | accepted | 2026-12-08 | `decision/0014-las-reglas-de-transicion-las-aplica-el-tool.md` |
 | 0015 | Cada regla va en el alma de quien debe cumplirla | accepted | 2026-12-09 | `decision/0015-cada-regla-va-en-el-alma-de-quien-debe-cumplirla.md` |
+| 0016 | La pipeline vive en pipelines/<id>/, no dentro de la skill | accepted | 2026-12-09 | `decision/0016-la-pipeline-vive-en-pipelines-id.md` |
 
 ## learning
 

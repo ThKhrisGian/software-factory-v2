@@ -1,7 +1,9 @@
 {
-  "id": "software-factory-v2",
+  "id": "software-factory",
   "version": 2,
+  "orchestrator_skill": "factory",
   "board": {
+    "template": "board.template.json",
     "pickup_column": "intake",
     "terminal_column": "done",
     "columns": ["intake", "spec", "build", "validate", "pr", "done"]

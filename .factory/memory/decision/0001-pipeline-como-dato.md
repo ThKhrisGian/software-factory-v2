@@ -3,7 +3,7 @@ type: decision
 title: "El pipeline de la factory vive en datos (factory.json)"
 id: 0001
 date: 2026-12-08
-status: accepted
+status: superseded by ADR-0016
 ---
 
 ## Context and Problem Statement

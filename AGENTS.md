@@ -5,7 +5,7 @@ Este repo es una fabrica, no un producto. No hay nada que "terminar": hay una li
 ## Que haces aqui
 
 - Escribes o cambias **skills** (el metodo de cada etapa) y **agents** (quien ejecuta la etapa).
-- Cambias `skills/factory/factory.json` (el pipeline: etapas, columnas, agentes) y `examples/board.json` (las columnas del board).
+- Cambias `pipelines/<id>/pipeline.json` (la pipeline: etapas, columnas, agentes) y `pipelines/<id>/board.template.json` (las columnas del board).
 - Escribes la memoria de la fabrica en el README.
 
 ## Las reglas de la fabrica
@@ -21,8 +21,8 @@ Estas reglas no son opiniones: son lo que hace que la linea funcione. Si tocas a
 7. **PASS solo con evidencia.** Una validacion sin ejecucion no es una validacion.
 8. **Un bloqueo se reporta.** Un `failed` con motivo vale mas que un apano sin probar. Escalar no es fallar.
 9. **La etapa no mueve la card de columna.** Eso es del orquestador, y el orquestador usa el tool del board.
-10. **El tipo de cambio manda.** El brief dice `tipo: <tipo>`; el orquestador lo resuelve en `factory.json` y se lo pasa a cada etapa con sus secciones, sus skills y sus reglas. Una etapa no se inventa el tipo: si el brief no lo dice, es `feature`; si dice uno que no existe, se para.
-11. **Git: una rama por encargo, un commit por requisito, el id de la card en el commit, nunca push.** La politica entera esta en `factory.json` (`git`).
+10. **El tipo de cambio manda.** El brief dice `tipo: <tipo>`; el orquestador lo resuelve en `pipeline.json` y se lo pasa a cada etapa con sus secciones, sus skills y sus reglas. Una etapa no se inventa el tipo: si el brief no lo dice, es `feature`; si dice uno que no existe, se para.
+11. **Git: una rama por encargo, un commit por requisito, el id de la card en el commit, nunca push.** La politica entera esta en `pipeline.json` (`git`).
 12. **La arquitectura ya esta decidida: la usamos.** Un cambio de arquitectura lo decide el **humano con el orquestador** (el orquestador prepara las alternativas, el humano elige, el orquestador escribe el ADR) y se guarda siempre: modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI, limites del repo. Las etapas aplican y piden; no deciden.
 13. **No se despacha nada sin entender la arquitectura.** El brain tiene que describir el repo (mapa vivo); si no, el orquestador lo escribe antes de despachar.
 14. **El brain tiene un solo escritor: el orquestador.** Las etapas consultan el brain y dan su informe; el orquestador decide que va ahi y lo escribe.
@@ -55,10 +55,10 @@ Si algo de eso falla, el fallo esta en una skill o en un agent. No metas un parc
 | Que | Donde |
 |---|---|
 | El ciclo y los briefs | `skills/factory/SKILL.md` |
-| El pipeline | `skills/factory/factory.json` |
+| La pipeline | `pipelines/software-factory/pipeline.json` |
+| El board de la pipeline | `pipelines/software-factory/board.template.json` |
 | El metodo de cada etapa | `skills/factory-{spec,build,validate}/SKILL.md` |
 | El brain y sus scripts | `skills/factory-memory/SKILL.md`, `skills/factory-memory/scripts/` |
 | Quien es cada agente | `agents/*.md` (en ingles) |
-| El board de ejemplo | `skills/factory/board.template.json` |
 | El envoltorio por repo | `<repo>/.factory/{memory,board}/` |
 | La instalacion | `install.py` |

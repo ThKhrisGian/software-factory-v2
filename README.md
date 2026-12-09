@@ -22,7 +22,7 @@ El encargo vive en un board (cards en Markdown). La memoria vive en el board. El
   pr         ->  cards/<id>/pr.md + rama local, esperando a una persona
 ```
 
-Las etapas, columnas, agentes y artefactos estan en `skills/factory/factory.json`. Son dato: se cambian sin tocar codigo.
+Las etapas, columnas, agentes y artefactos estan en `pipelines/software-factory/pipeline.json`. Son dato: se cambian sin tocar codigo.
 
 | Etapa | Columna | Quien | Skill | Artefacto |
 |---|---|---|---|---|
@@ -47,7 +47,7 @@ toca), responde con `answer <id> --text "<la decision>"` y re-despacha la etapa.
 
 ## Tipos de cambio
 
-El encargo dice de que tipo es, con una linea `tipo: <tipo>` en el brief. El orquestador hace de **router**: busca el tipo en `factory.json` y le pasa a cada etapa sus secciones, sus skills y sus reglas.
+El encargo dice de que tipo es, con una linea `tipo: <tipo>` en el brief. El orquestador hace de **router**: busca el tipo en `pipeline.json` y le pasa a cada etapa sus secciones, sus skills y sus reglas.
 
 | Tipo | Que es | Rama | Commit | Skills extra |
 |---|---|---|---|---|
@@ -84,13 +84,14 @@ merge:   --no-ff, por una persona
 | `agents/builder.md` | subagente que implementa la spec en la rama |
 | `agents/validator.md` | subagente que valida y da el veredicto |
 | `skills/factory/SKILL.md` | el orquestador: ciclo, briefs, ficha de la PR, reglas |
-| `skills/factory/factory.json` | el pipeline como dato |
+| `pipelines/software-factory/pipeline.json` | la pipeline como dato: etapas, tipos de cambio, politica git |
+| `pipelines/software-factory/board.template.json` | el board de la pipeline: columnas, transiciones, wip, gates |
 | `skills/factory-spec/SKILL.md` | metodo de la etapa spec |
 | `skills/factory-build/SKILL.md` | metodo de la etapa build |
 | `skills/factory-validate/SKILL.md` | metodo de la etapa validate |
 | `skills/factory-memory/SKILL.md` | el brain: memoria durable del proyecto y su disciplina |
 | `skills/factory-memory/scripts/` | `memory_save.py`, `memory_query.py`, `memory_index.py` |
-| `examples/board.json` | el board de la factory: columnas, transiciones, wip (ahora `skills/factory/board.template.json`) |
+| `examples/board.json` | el board de la factory: columnas, transiciones, wip (ahora `pipelines/software-factory/board.template.json`) |
 | `install.py` | instala agentes y skills en el agente |
 
 La factory depende del tool del board (`board.py`, instalado global). El board es la memoria y el unico escritor del frontmatter.
@@ -105,9 +106,24 @@ El alma de un agente son sus dos ficheros: su definicion (`agents/<rol>.md`, en 
 | No se despacha nada sin mapa | `skills/factory/SKILL.md` |
 | Los cambios de arquitectura los decide el humano con el orquestador | `skills/factory/SKILL.md` |
 | Una etapa que necesita una decision bloquea la card y falla el run | `skills/factory-<etapa>/SKILL.md` (el mecanismo) + `agents/<rol>.md` (la orden) |
-| Las reglas de transicion las aplica el tool | `skills/factory/board.template.json` |
+| Las reglas de transicion las aplica el tool | `pipelines/software-factory/board.template.json` |
 
 Ni `AGENTS.md` ni este README son el sitio donde se cumple una regla: son el sitio donde se documenta.
+
+## Las pipelines
+
+Una pipeline es una carpeta en `pipelines/`, con su flujo y su board:
+
+```
+pipelines/
+└── software-factory/
+    ├── pipeline.json        # etapas, agentes, tipos de cambio, politica git
+    └── board.template.json  # columnas, transiciones, wip, gates
+```
+
+`pipeline.json` es lo que lee el orquestador para resolver el brief de cada etapa. `board.template.json` es lo que se pasa a `board.py init --template` para crear el board de un repo: las columnas de la pipeline y las reglas que el tool aplica al mover una card.
+
+El tool del board no sabe que pipeline estas ejecutando. Cada pipeline define las suyas, y por eso se pueden anadir mas sin tocar el tool.
 
 ## Instalar
 
@@ -115,6 +131,8 @@ Ni `AGENTS.md` ni este README son el sitio donde se cumple una regla: son el sit
 python install.py --list
 python install.py --agent opencode
 ```
+
+Las skills y los agents van a `<agente>/skills/` y `<agente>/agents/`. Las pipelines van a `<agente>/pipelines/`.
 
 ## El envoltorio
 
@@ -136,7 +154,7 @@ El orquestador lo crea solo la primera vez. A mano:
 ```powershell
 $repo = "D:\gian-second-brain\dev-projects\mi-proyecto"
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root $repo --init
-python "$HOME\.config\opencode\tools\board.py" init "$repo\.factory\board" --template "D:\gian-second-brain\dev-projects\software-factory-v2\skills\factory\board.template.json" --id mi-proyecto --prefix SF
+python "$HOME\.config\opencode\tools\board.py" init "$repo\.factory\board" --template "$HOME\.config\opencode\pipelines\software-factory\board.template.json" --id mi-proyecto --prefix SF
 ```
 
 La plantilla importa porque el agente no puede llegar a la columna terminal (`done`): la mueve la persona.

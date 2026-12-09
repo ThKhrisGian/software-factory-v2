@@ -32,11 +32,17 @@ El encargo vive en el board. La memoria vive en el board. El codigo vive en el r
    pr        ->  card esperando a una persona
 ```
 
-Las etapas y sus columnas estan en `factory.json`, en la carpeta de esta skill. Las lees, no las adivinas.
+Las etapas y sus columnas estan en `pipeline.json`, de la pipeline `software-factory`:
+
+```
+$HOME\.config\opencode\pipelines\software-factory\pipeline.json
+```
+
+Las lees, no las adivinas.
 
 ## El tipo de cambio
 
-Un encargo dice que tipo de cambio es, con una linea `tipo: <tipo>` en el brief. Los tipos estan en `factory.json` (`change_types`):
+Un encargo dice que tipo de cambio es, con una linea `tipo: <tipo>` en el brief. Los tipos estan en `pipeline.json` (`change_types`):
 
 | Tipo | Que es | Rama | Commit | Skills extra |
 |---|---|---|---|---|
@@ -50,7 +56,7 @@ Un encargo dice que tipo de cambio es, con una linea `tipo: <tipo>` en el brief.
 
 Si el brief no dice tipo, es `feature`. Si dice un tipo que no existe, paras y lo dices: no lo inventes.
 
-Tu eres el **router**: lees el tipo en `factory.json` y lo metes en el brief de cada etapa. La etapa no lee el JSON: recibe sus secciones, sus skills y sus reglas en el prompt. Asi el metodo esta en la skill y los datos en el JSON, y no se duplica nada.
+Tu eres el **router**: lees el tipo en `pipeline.json` y lo metes en el brief de cada etapa. La etapa no lee el JSON: recibe sus secciones, sus skills y sus reglas en el prompt. Asi el metodo esta en la skill y los datos en el JSON, y no se duplica nada.
 
 ## Antes de despachar: entender la arquitectura
 
@@ -130,7 +136,7 @@ Una card bloqueada **no se puede mover** por un agente: el tool lo impide. Hasta
 
 ## Control de versiones
 
-La politica completa esta en `factory.json` (`git`). En corto:
+La politica completa esta en `pipeline.json` (`git`). En corto:
 
 ```
 rama:    factory/<tipo>/<id>-<slug>        # feature/SF-003-anade-export, fix/SF-004-bom
@@ -188,9 +194,9 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
    # el brain
    python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --init
    # el board, con las columnas de la factory
-   python "$HOME\.config\opencode\tools\board.py" init "<repo>/.factory/board" --template "<skill>/board.template.json" --id <slug del repo> --prefix SF
+   python "$HOME\.config\opencode\tools\board.py" init "<repo>/.factory/board" --template "$HOME\.config\opencode\pipelines\software-factory\board.template.json" --id <slug del repo> --prefix SF
    ```
-   La plantilla vive en la carpeta de esta skill (`board.template.json`).
+   La plantilla vive con la pipeline (`pipelines/software-factory/board.template.json`).
 5. Tu **no tomas** la card: la toma el worker de cada etapa y la suelta al cerrar su run. Tu mueves columnas, lees artefactos y despachas.
 6. Crea la rama en el repo segun el tipo: `git -C "<repo>" switch -c factory/<tipo>/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella. **Anota el commit base antes de crearla** (`git -C "<repo>" rev-parse --short HEAD`): ese sha va en los briefs del build y del validador, porque el diff contra la rama principal puede mezclar encargos.
 7. **Entiende la arquitectura y decide con el humano lo que el encargo deja abierto** (ver las dos secciones de arriba): lees el brain, te aseguras de que el mapa de arquitectura existe y describe el repo, preparas las alternativas de lo que el encargo deja abierto, preguntas al humano, escribes los ADR que salgan y anotas los ids.
