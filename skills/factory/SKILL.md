@@ -175,6 +175,8 @@ Si el approver devuelve `CHANGES`, el encargo vuelve a `build`, el builder arreg
 
 El numero de rondas esta en `pipeline.json` (`merge_policy.max_review_cycles`). Si se agotan, la decision es `ESCALATE`: lo dice una persona, no el bucle.
 
+**Cuando el panel termina**, mueves las cards de los revisores a `archived`: sus informes ya estan en `cards/<id>/reviews/`, y la columna `review` queda limpia para el siguiente encargo.
+
 ## La aprobacion y la merge
 
 **Orden: solo el approver autoriza una merge, y solo el orquestador la ejecuta.**
@@ -185,7 +187,9 @@ La aprobacion es una **decision**, no una columna: no hay columna `approved`. El
 |---|---|
 | `APPROVE` | escribes la ficha de la merge, commiteas los artefactos, y mergeas la rama en la base con `--no-ff` |
 | `CHANGES` | mueves la card a `build` y re-despachas al builder con los hallazgos |
-| `ESCALATE` | paras: mueves la card a `blocked` y esperas a una persona |
+| `ESCALATE` | paras: mueves la card a `blocked` con un `note` que diga que tiene que decidir la persona, y esperas |
+
+La card aparcada en `blocked` **solo la saca la persona**: de ahi no la mueves tu. Cuando la saque, la ves de nuevo en el board, lees su `note`, y sigues desde donde estaba.
 
 La ficha de la merge la escribes tu, en `cards/<id>/merge.md`:
 

@@ -47,7 +47,7 @@ Cada revisor es una card en la columna `review`, con su agente asignado, y todos
 |---|---|
 | `APPROVE` | el orquestador escribe la ficha, commitea los artefactos y mergea la rama con `--no-ff` |
 | `CHANGES` | el encargo vuelve a build, el builder arregla y se repite la revision |
-| `ESCALATE` | el encargo se para y espera a una persona |
+| `ESCALATE` | el encargo se aparca en `blocked` y espera a que lo saque una persona |
 
 La aprobacion es una **decision**, no una columna: vive en `cards/<id>/approval.md`. Solo el approver autoriza; solo el orquestador ejecuta. La factory no hace push.
 
