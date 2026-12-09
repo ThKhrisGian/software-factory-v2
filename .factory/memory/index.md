@@ -24,6 +24,7 @@ Derivado de los registros en disco. Se regenera con `memory_index.py`; no se edi
 | 0010 | No se despacha una etapa sin que el brain describa la arquitectura del repo | accepted | 2026-12-08 | `decision/0010-no-se-despacha-sin-mapa-de-arquitectura.md` |
 | 0011 | El brain tiene un solo escritor: el orquestador | accepted | 2026-12-08 | `decision/0011-el-brain-tiene-un-solo-escritor.md` |
 | 0012 | Una etapa puede volver a spec: el contrato del encargo es la spec | accepted | 2026-12-08 | `decision/0012-se-puede-volver-a-spec.md` |
+| 0013 | Una etapa que necesita una decision bloquea la card y falla el run | accepted | 2026-12-08 | `decision/0013-una-etapa-que-necesita-una-decision-bloquea-la-card.md` |
 
 ## learning
 
