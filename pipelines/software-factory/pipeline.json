@@ -52,9 +52,10 @@
   "reviewers": {
     "card_column": "review",
     "report_dir": "reviews",
+    "panel_size": {"min": 1, "max": 4},
     "base": {
       "agent": "code-reviewer",
-      "when": "el cambio toca codigo"
+      "always": true
     },
     "conditional": [
       {
@@ -79,8 +80,7 @@
         ]
       }
     ],
-    "extra_allowed": true,
-    "max_parallel": 4
+    "extra_allowed": true
   },
   "merge_policy": {
     "authorizer": "approver",

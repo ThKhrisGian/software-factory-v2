@@ -37,7 +37,7 @@ Las etapas, columnas, agentes y artefactos estan en `pipelines/software-factory/
 
 ### El panel de revision
 
-Los revisores se eligen **despues** del build, con el diff delante: `code-reviewer` siempre que el cambio toque codigo, y el resto segun lo que toque (seguridad, UI, UX). Las condiciones estan en `pipeline.json` (`reviewers`).
+Los revisores se eligen **despues** del build, con el diff delante. El panel va de **1 a 4**: el revisor de codigo siempre, y el orquestador decide si mete a `security-reviewer`, `ui-reviewer` y `ux-reviewer` segun lo que toca el diff. Las senales estan en `pipeline.json` (`reviewers`), y el panel elegido queda escrito en la ficha de la merge.
 
 Cada revisor es una card en la columna `review`, con su agente asignado, y todos trabajan **en paralelo**. El approver no se despacha hasta que estan todos los informes en disco.
 

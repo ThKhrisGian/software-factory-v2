@@ -147,14 +147,16 @@ La lista de revisores y sus condiciones estan en `pipeline.json` (`reviewers`). 
 
 ### Como se elige
 
+El panel va de **1 a 4 revisores** (`reviewers.panel_size`). El minimo es el revisor de codigo; los demas los eliges tu. **La decision es tuya**, y se ve: el panel que elegiste queda escrito en la ficha de la merge.
+
 1. **Mira el diff** contra el sha base:
    ```powershell
    git -C "<repo>" diff --stat <sha-base>...<rama>
    ```
    El `--stat` te dice que ficheros han cambiado. Con eso decides, sin leerlo todo otra vez.
-2. **El revisor de base**: `code-reviewer`, siempre que el cambio toque codigo. Un cambio que solo toca prosa no lo necesita.
+2. **El revisor de base**: `code-reviewer`, siempre.
 3. **Los revisores condicionales**: cada uno tiene sus senales en `pipeline.json`. Si el diff toca una de sus senales, ese revisor entra. Por ejemplo, si el diff toca autenticacion o secretos, entra `security-reviewer`.
-4. **Si te queda duda, mete al revisor.** Un revisor de mas se nota; uno de menos, no. Y si un revisor saca un tema que nadie mas miraba, puedes **añadir otro** para el ciclo siguiente (`extra_allowed`).
+4. **Tu decides, con el coste a la vista.** Un revisor entra cuando el diff le toca de verdad. Si te queda duda entre meterlo y no meterlo, **no lo metas y dilo en la ficha**: que sepas que se dejo sin mirar vale mas que un panel que se paga sin motivo. Y si un revisor saca un tema que nadie mas miraba, puedes **anadir otro** para el ciclo siguiente (`extra_allowed`).
 
 El panel no se decide antes del build: se decide con el diff delante. Ese es el orden.
 
@@ -202,6 +204,7 @@ La ficha de la merge la escribes tu, en `cards/<id>/merge.md`:
 - Base: <sha>
 - Spec: cards/<id>/spec.md
 - Revision: cards/<id>/reviews/<rol>.md (uno por revisor)
+- Panel: <quienes elegiste y por que; y que se dejo sin mirar, si algo>
 - Aprobacion: cards/<id>/approval.md
 
 ## Que hace
