@@ -1,4 +1,4 @@
----
+﻿---
 type: architecture
 title: "Arquitectura"
 id: architecture
@@ -48,8 +48,10 @@ Las tres etapas son subagentes: `spec-writer` (spec.md), `builder` (handoff.md y
 - La arquitectura ya esta decidida: la usamos. Un cambio de arquitectura lo decide el humano con el orquestador (ADR-0009).
 - No se despacha nada sin que el brain describa el repo (ADR-0010). Este fichero es ese mapa.
 - Git: una rama por encargo, un commit por requisito, el id de la card en el commit, nunca push.
+- El ciclo es lineal, pero se puede volver a spec: el contrato del encargo es la spec (ADR-0012).
 - Español en la prosa; codigo, rutas, comandos y nombres de campo en ingles.
 
 ## Como se prueba
 
 `python install.py --agent opencode`, y de punta a punta con un encargo de prueba en un repo de prueba (ver `AGENTS.md`).
+
