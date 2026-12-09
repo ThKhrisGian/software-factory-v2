@@ -1,0 +1,22 @@
+# Indice del brain
+
+Derivado de los registros en disco. Se regenera con `memory_index.py`; no se edita a mano.
+
+## architecture
+
+_sin registros_
+
+## decision
+
+| id | titulo | status | fecha | ruta |
+|---|---|---|---|---|
+| 0001 | El pipeline de la factory vive en datos (factory.json) | accepted | 2026-12-08 | `decision/0001-pipeline-como-dato.md` |
+| 0002 | El board y el brain viven dentro del repo (.factory/) | accepted | 2026-12-08 | `decision/0002-board-y-brain-en-el-repo.md` |
+| 0003 | Git local: una rama por encargo, un commit por requisito, nunca push | accepted | 2026-12-08 | `decision/0003-git-local-una-rama-por-encargo.md` |
+| 0004 | Un tipo de cambio por encargo, resuelto desde el brief | accepted | 2026-12-08 | `decision/0004-un-tipo-de-cambio-por-encargo.md` |
+| 0005 | La ejecucion va por subagentes y la mergea una persona | accepted | 2026-12-08 | `decision/0005-ejecucion-por-subagentes.md` |
+| 0006 | El brain tiene tres tipos de registro: decision, learning, architecture | accepted | 2026-12-08 | `decision/0006-el-brain-tiene-tres-tipos.md` |
+
+## learning
+
+_sin registros_
