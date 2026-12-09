@@ -3,7 +3,7 @@ type: decision
 title: "Las decisiones de arquitectura las toma el orquestador, no las etapas"
 id: 0008
 date: 2026-12-08
-status: accepted
+status: superseded by ADR-0009
 ---
 
 ## Context and Problem Statement
