@@ -206,7 +206,7 @@ Si el subagente no puede tomar la card, no sigue trabajando: te lo dice y tu dec
 
 ## Decisiones de arquitectura
 
-<los ADR-xxxx que declara la spec, o "ninguna">
+<los ADR-xxxx que declara la spec, mas los que escribio el build, o "ninguna">
 
 ## Merge
 

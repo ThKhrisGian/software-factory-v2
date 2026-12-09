@@ -35,13 +35,18 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --
 
 Un defecto con causa raiz que el repo no tenia registrada se deja en el brain (`memory_save.py --type learning`).
 
-Ademas comprueba que cada decision de arquitectura que declara la spec existe en el brain:
+Ademas comprueba las decisiones de arquitectura de la spec:
+
+1. La seccion "Decisiones de arquitectura" existe. Si no, es un FAIL: nadie se pregunto si el encargo cambia la forma del sistema.
+2. Cada ADR que declara existe en el brain:
 
 ```powershell
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --id 0003 --type decision
 ```
 
-Un ADR declarado que no existe es un FAIL: la decision no quedo guardada.
+Un ADR declarado que no existe es un FAIL.
+
+3. Mira el diff y hazte esta pregunta: *este cambio cambia modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI o los limites del repo?* Si si, y no hay un ADR que lo cubra, es un FAIL: lo dices en "Defectos" (que decision falta y por que), no lo arreglas.
 
 ## Lo que no haces
 

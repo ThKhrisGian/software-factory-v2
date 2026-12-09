@@ -85,7 +85,7 @@ El ADR se escribe **antes** de terminar la spec, y su id va en la seccion "Decis
 - ADR-0003: <que se decidio> (<por que>)
 ```
 
-Si no tomaste ninguna, escribe "ninguna". Si una decision vigente choca con lo que exige el encargo, se guarda la nueva con `--supersedes` (la vieja queda como historia, no se borra) y lo dices aqui:
+Si no tomaste ninguna, escribe "ninguna" **con una linea de justificacion**: "ninguna: el encargo no cambia modulos, contratos, datos, dependencias ni git". "Ninguna" sin justificacion no vale: no demuestra que se pregunto. Si una decision vigente choca con lo que exige el encargo, se guarda la nueva con `--supersedes` (la vieja queda como historia, no se borra) y lo dices aqui:
 
 ```powershell
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type decision --slug <slug> --supersedes 0002 --title "<titulo>" --body-file <fichero>

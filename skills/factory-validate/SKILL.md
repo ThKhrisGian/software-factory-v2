@@ -83,13 +83,19 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --
 
 ## Las decisiones de arquitectura
 
-La spec declara sus decisiones de arquitectura como `ADR-xxxx`. Comprueba que cada una existe en el brain:
+La spec declara sus decisiones de arquitectura en su seccion "Decisiones de arquitectura", como `ADR-xxxx`. Se comprueban tres cosas:
 
-```powershell
-python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --id 0003 --type decision
-```
+1. **La seccion existe.** Una spec sin esa seccion es un FAIL: significa que nadie se pregunto si el encargo cambia la forma del sistema.
+2. **Cada ADR declarado existe** en el brain:
 
-Un ADR declarado que no existe en el brain es un **FAIL**: la decision no quedo guardada, y lo que no se guarda se pierde. Si el build decidio algo de arquitectura que la spec no declaraba, tambien es un FAIL: esa decision deberia tener su ADR y su id en la spec.
+   ```powershell
+   python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --root "<repo>" --id 0003 --type decision
+   ```
+
+   Un ADR declarado que no existe es un FAIL: la decision no quedo guardada.
+3. **El diff no cambia la forma del sistema sin ADR.** Mira el diff (`git -C <repo> diff <base>...<rama>`) y hazte esta pregunta: *este cambio cambia modulos, contratos publicos, formato de datos persistidos, donde vive el estado, dependencias, git/CI o los limites del repo?*
+   - Si **si**, y no hay un ADR que lo cubra, es un FAIL. No lo escribas tu (no arreglas): dilo en "Defectos", que decision falta y por que es de arquitectura.
+   - Si **no**, la seccion puede decir "ninguna" con su justificacion.
 
 ## Como terminas
 
