@@ -118,7 +118,7 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
 6. Crea la rama en el repo segun el tipo: `git -C "<repo>" switch -c factory/<tipo>/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella. **Anota el commit base antes de crearla** (`git -C "<repo>" rev-parse --short HEAD`): ese sha va en los briefs del build y del validador, porque el diff contra la rama principal puede mezclar encargos.
 7. Mueve la card a la columna de la etapa y despachala. El brief lleva: el tipo, las secciones que pide ese tipo, las skills extra que carga, las reglas de esa etapa para ese tipo, y la base. Al terminar: lees su artefacto, coriges la sesion (`session <id> <sessionID del subagente>`) y mueves la card a la columna de la etapa siguiente.
 8. Escribe `cards/<id>/pr.md` (la ficha) y mueves la card a la columna `pr`. **Ahi se para: la mergea una persona.**
-9. `finish <id> --outcome ok --summary "..."` para cerrar el run del encargo.
+9. `finish <id> --outcome ok --summary "..." --actor agent:orchestrator` para cerrar el run del encargo.
 
 | Etapa | Columna a la que mueves antes de despachar | Artefacto que esperas |
 |---|---|---|
@@ -155,7 +155,7 @@ Protocolo del board, en este orden:
 1. claim <id> --agent <agente>
 2. progress <id> "<linea>" y heartbeat <id> --note "..." mientras trabajas
 3. escribe <artefacto>
-4. finish <id> --outcome ok --summary "..."
+4. finish <id> --outcome ok --summary "..." --actor <agente>
 ```
 
 El subagente **no** sabe su propio `sessionID`: el tool que lo lanza se lo da a ti. Tu lo corriges despues con `session <id> <sessionID>`.
