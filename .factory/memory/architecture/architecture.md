@@ -1,4 +1,4 @@
-﻿---
+---
 type: architecture
 title: "Arquitectura"
 id: architecture
