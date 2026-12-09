@@ -14,9 +14,9 @@ Derivado de los registros en disco. Se regenera con `memory_index.py`; no se edi
 |---|---|---|---|---|
 | 0001 | El pipeline de la factory vive en datos (factory.json) | superseded by ADR-0016 | 2026-12-08 | `decision/0001-pipeline-como-dato.md` |
 | 0002 | El board y el brain viven dentro del repo (.factory/) | accepted | 2026-12-08 | `decision/0002-board-y-brain-en-el-repo.md` |
-| 0003 | Git local: una rama por encargo, un commit por requisito, nunca push | accepted | 2026-12-08 | `decision/0003-git-local-una-rama-por-encargo.md` |
+| 0003 | Git local: una rama por encargo, un commit por requisito, nunca push | superseded by ADR-0018 | 2026-12-08 | `decision/0003-git-local-una-rama-por-encargo.md` |
 | 0004 | Un tipo de cambio por encargo, resuelto desde el brief | accepted | 2026-12-08 | `decision/0004-un-tipo-de-cambio-por-encargo.md` |
-| 0005 | La ejecucion va por subagentes y la mergea una persona | accepted | 2026-12-08 | `decision/0005-ejecucion-por-subagentes.md` |
+| 0005 | La ejecucion va por subagentes y la mergea una persona | superseded by ADR-0018 | 2026-12-08 | `decision/0005-ejecucion-por-subagentes.md` |
 | 0006 | El brain tiene tres tipos de registro: decision, learning, architecture | accepted | 2026-12-08 | `decision/0006-el-brain-tiene-tres-tipos.md` |
 | 0007 | Toda decision de arquitectura se guarda como ADR, y el validador lo comprueba | superseded by ADR-0008 | 2026-12-08 | `decision/0007-toda-decision-de-arquitectura-se-guarda.md` |
 | 0008 | Las decisiones de arquitectura las toma el orquestador, no las etapas | superseded by ADR-0009 | 2026-12-08 | `decision/0008-las-decisiones-de-arquitectura-las-toma-el-orquestador.md` |
@@ -28,6 +28,8 @@ Derivado de los registros en disco. Se regenera con `memory_index.py`; no se edi
 | 0014 | Las reglas de transicion las aplica el tool, y la regla vive en board.json | accepted | 2026-12-08 | `decision/0014-las-reglas-de-transicion-las-aplica-el-tool.md` |
 | 0015 | Cada regla va en el alma de quien debe cumplirla | accepted | 2026-12-09 | `decision/0015-cada-regla-va-en-el-alma-de-quien-debe-cumplirla.md` |
 | 0016 | La pipeline vive en pipelines/<id>/, no dentro de la skill | accepted | 2026-12-09 | `decision/0016-la-pipeline-vive-en-pipelines-id.md` |
+| 0017 | La revision es un panel: los revisores se eligen despues del build y trabajan en paralelo | accepted | 2026-12-09 | `decision/0017-la-revision-es-un-panel.md` |
+| 0018 | La merge es autonoma: el approver autoriza y el orquestador la ejecuta | accepted | 2026-12-09 | `decision/0018-la-merge-es-autonoma.md` |
 
 ## learning
 

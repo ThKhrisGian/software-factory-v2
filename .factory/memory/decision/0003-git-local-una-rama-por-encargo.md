@@ -3,7 +3,7 @@ type: decision
 title: "Git local: una rama por encargo, un commit por requisito, nunca push"
 id: 0003
 date: 2026-12-08
-status: accepted
+status: superseded by ADR-0018
 ---
 
 ## Context and Problem Statement

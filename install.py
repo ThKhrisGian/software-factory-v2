@@ -23,6 +23,17 @@ AGENTS_DIR = COLLECTION / "agents"
 SKILLS_DIR = COLLECTION / "skills"
 PIPELINES_DIR = COLLECTION / "pipelines"
 
+# El orquestador es el agente principal: el que lanza la factory. No se
+# instala como subagente.
+NOT_INSTALLED = {"orchestrator.md"}
+
+# Agentes que se retiraron de la coleccion: se limpian al instalar, para que
+# no quede un subagente fantasma en el runtime.
+RETIRED = {"validator.md"}
+
+# Lo mismo con las skills.
+RETIRED_SKILLS = {"factory-validate"}
+
 AGENTS = {
     "opencode": {
         "label": "OpenCode",
@@ -51,7 +62,9 @@ def expand(path: str) -> Path:
 
 
 def agent_files() -> list[Path]:
-    return sorted(AGENTS_DIR.glob("*.md")) if AGENTS_DIR.is_dir() else []
+    if not AGENTS_DIR.is_dir():
+        return []
+    return sorted(p for p in AGENTS_DIR.glob("*.md") if p.name not in NOT_INSTALLED)
 
 
 def skill_dirs() -> list[Path]:
@@ -118,6 +131,15 @@ def main() -> int:
             agents_target.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, destination)
             print(f"  {path.name:20} -> {name:12} {destination}")
+        for name_retired in sorted(RETIRED):
+            destination = agents_target / name_retired
+            if not destination.is_file():
+                continue
+            if args.uninstall or args.dry_run:
+                print(f"  {name_retired:20} -> {name:12} (retirado)")
+                continue
+            destination.unlink()
+            print(f"  {name_retired:20} -> {name:12} (retirado, borrado)")
         for path in skill_dirs():
             destination = skills_target / path.name
             if args.uninstall:
@@ -133,6 +155,15 @@ def main() -> int:
                 shutil.rmtree(destination)
             shutil.copytree(path, destination)
             print(f"  {path.name:20} -> {name:12} {destination}/")
+        for retired in sorted(RETIRED_SKILLS):
+            destination = skills_target / retired
+            if not destination.is_dir():
+                continue
+            if args.uninstall or args.dry_run:
+                print(f"  {retired:20} -> {name:12} (retirada)")
+                continue
+            shutil.rmtree(destination)
+            print(f"  {retired:20} -> {name:12} (retirada, borrada)")
         pipelines_target = expand(info["pipelines"])
         for path in pipeline_dirs():
             destination = pipelines_target / path.name

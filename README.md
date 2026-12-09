@@ -1,6 +1,6 @@
 # software-factory-v2
 
-Software factory local: un encargo -> spec -> build -> validate -> PR local. Una persona mergea.
+Software factory local: un encargo -> spec -> build -> panel de revision -> aprobacion -> merge. La merge la autoriza el approver y la ejecuta el orquestador.
 
 El encargo vive en un board (cards en Markdown). La memoria vive en el board. El codigo vive en el repo que dice el encargo. No hay repos remotos: todo es local.
 
@@ -10,16 +10,19 @@ El encargo vive en un board (cards en Markdown). La memoria vive en el board. El
   encargo (card en intake)
        |  orquestador: crea la rama
        v
-  spec       ->  spec-writer  ->  cards/<id>/spec.md
+  spec       ->  spec-writer   ->  cards/<id>/spec.md
        |  orquestador: mueve la card
        v
-  build      ->  builder       ->  cards/<id>/handoff.md
-       |  orquestador: mueve la card
+  build      ->  builder        ->  cards/<id>/handoff.md
+       |  orquestador: lee el diff y elige los revisores
        v
-  validate   ->  validator     ->  cards/<id>/review.md
-       |  orquestador: escribe la ficha
+  review     ->  panel en paralelo -> cards/<id>/reviews/<rol>.md
+       |  orquestador: espera a todos los informes
        v
-  pr         ->  cards/<id>/pr.md + rama local, esperando a una persona
+  approval   ->  approver       ->  cards/<id>/approval.md
+       |  orquestador: mergea (si la decision es APPROVE)
+       v
+  done
 ```
 
 Las etapas, columnas, agentes y artefactos estan en `pipelines/software-factory/pipeline.json`. Son dato: se cambian sin tocar codigo.
@@ -28,8 +31,26 @@ Las etapas, columnas, agentes y artefactos estan en `pipelines/software-factory/
 |---|---|---|---|---|
 | spec | `spec` | `spec-writer` | `factory-spec` | `cards/<id>/spec.md` |
 | build | `build` | `builder` | `factory-build` | `cards/<id>/handoff.md` |
-| validate | `validate` | `validator` | `factory-validate` | `cards/<id>/review.md` |
-| pr | `pr` | orquestador | `factory` | `cards/<id>/pr.md` |
+| review | `review` | un panel: `code-reviewer`, `security-reviewer`, `ui-reviewer`, `ux-reviewer` | `factory-review` | `cards/<id>/reviews/<rol>.md` |
+| approval | `approval` | `approver` | `factory-approve` | `cards/<id>/approval.md` |
+| merge | — | orquestador | `factory` | `cards/<id>/merge.md` |
+
+### El panel de revision
+
+Los revisores se eligen **despues** del build, con el diff delante: `code-reviewer` siempre que el cambio toque codigo, y el resto segun lo que toque (seguridad, UI, UX). Las condiciones estan en `pipeline.json` (`reviewers`).
+
+Cada revisor es una card en la columna `review`, con su agente asignado, y todos trabajan **en paralelo**. El approver no se despacha hasta que estan todos los informes en disco.
+
+### La aprobacion y la merge
+
+| Decision | Que pasa |
+|---|---|
+| `APPROVE` | el orquestador escribe la ficha, commitea los artefactos y mergea la rama con `--no-ff` |
+| `CHANGES` | el encargo vuelve a build, el builder arregla y se repite la revision |
+| `ESCALATE` | el encargo se para y espera a una persona |
+
+La aprobacion es una **decision**, no una columna: vive en `cards/<id>/approval.md`. Solo el approver autoriza; solo el orquestador ejecuta. La factory no hace push.
+
 
 ### Cuando una etapa necesita una decision
 
@@ -59,21 +80,22 @@ El encargo dice de que tipo es, con una linea `tipo: <tipo>` en el brief. El orq
 | `perf` | rendimiento | `perf` | `perf` | — |
 | `chore` | mantenimiento sin tocar codigo | `chore` | `chore` | — |
 
-El tipo cambia la forma de la spec (un bugfix pide sintoma, reproduccion, causa raiz y prueba de regresion; un refactor pide invariantes y plan de pasos), las reglas del build (en un bugfix, la prueba que falla va **antes** del arreglo) y el foco de la validacion (en un bugfix hay que demostrar que la prueba falla **sin** el arreglo).
+El tipo cambia la forma de la spec (un bugfix pide sintoma, reproduccion, causa raiz y prueba de regresion; un refactor pide invariantes y plan de pasos), las reglas del build (en un bugfix, la prueba que falla va **antes** del arreglo) y el foco de la revision (en un bugfix hay que demostrar que la prueba falla **sin** el arreglo).
 
 ## Control de versiones
 
 ```
 rama:    factory/<tipo>/<id>-<slug>        # factory/fix/BF-001-comillas-frontmatter
 commit:  <tipo>(<id>): <que se hace>       # fix(BF-001): el frontmatter ya deshace las comillas
-merge:   --no-ff, por una persona
+merge:   --no-ff, la autoriza el approver y la ejecuta el orquestador
 ```
 
-1. **Una rama por encargo**, creada desde donde estas. Se anota el sha base y se pasa al build y al validador: el diff se revisa contra el, no contra la rama principal (que puede no tener el encargo anterior).
+1. **Una rama por encargo**, creada desde donde estas. Se anota el sha base y se pasa al build, a los revisores y al approver: el diff se revisa contra el, no contra la rama principal (que puede no tener el encargo anterior).
 2. **Un commit por requisito** (o por paso del plan), con el prefijo del tipo.
 3. **El id de la card va en el commit.** `git log --grep BF-001` devuelve el hilo entero del encargo.
-4. **Nunca push.** La mergea una persona, con la ficha delante.
-5. **El repo se deja como estaba:** ni merges, ni rebases de lo ajeno, ni cambios en la rama principal.
+4. **La merge la autoriza el approver y la ejecuta el orquestador.** Ningun otro agente llega a la columna terminal.
+5. **Nunca push.** La merge es local: lo que sale del disco lo decide una persona.
+6. **El repo se deja como estaba:** ni rebases de lo ajeno. La unica cosa que cambia la rama base es la merge autorizada.
 
 ## Piezas
 
@@ -82,13 +104,18 @@ merge:   --no-ff, por una persona
 | `agents/orchestrator.md` | agente principal: el que despacha las etapas y escribe el brain |
 | `agents/spec-writer.md` | subagente que escribe la especificacion |
 | `agents/builder.md` | subagente que implementa la spec en la rama |
-| `agents/validator.md` | subagente que valida y da el veredicto |
-| `skills/factory/SKILL.md` | el orquestador: ciclo, briefs, ficha de la PR, reglas |
-| `pipelines/software-factory/pipeline.json` | la pipeline como dato: etapas, tipos de cambio, politica git |
+| `agents/code-reviewer.md` | subagente que revisa el codigo |
+| `agents/security-reviewer.md` | subagente que revisa la seguridad |
+| `agents/ui-reviewer.md` | subagente que revisa la interfaz |
+| `agents/ux-reviewer.md` | subagente que revisa la experiencia |
+| `agents/approver.md` | subagente que autoriza la merge |
+| `skills/factory/SKILL.md` | el orquestador: ciclo, briefs, el panel, la merge, reglas |
+| `pipelines/software-factory/pipeline.json` | la pipeline como dato: etapas, revisores, politica de merge, tipos de cambio |
 | `pipelines/software-factory/board.template.json` | el board de la pipeline: columnas, transiciones, wip, gates |
 | `skills/factory-spec/SKILL.md` | metodo de la etapa spec |
 | `skills/factory-build/SKILL.md` | metodo de la etapa build |
-| `skills/factory-validate/SKILL.md` | metodo de la etapa validate |
+| `skills/factory-review/SKILL.md` | metodo de la etapa review (el mismo para los cuatro revisores) |
+| `skills/factory-approve/SKILL.md` | metodo de la etapa approval |
 | `skills/factory-memory/SKILL.md` | el brain: memoria durable del proyecto y su disciplina |
 | `skills/factory-memory/scripts/` | `memory_save.py`, `memory_query.py`, `memory_index.py` |
 | `examples/encargo-*.md` | encargos de ejemplo |
@@ -143,11 +170,12 @@ Todo lo de la factory de un repo vive en una carpeta, dentro del repo:
 ├── memory/          # el brain: decision, learning, architecture
 └── board/           # el board de ESTE repo
     ├── board.json
-    ├── cards/<id>/{spec,handoff,review,pr}.md
+    ├── cards/<id>/{spec,handoff,approval,merge}.md
+    ├── cards/<id>/reviews/<rol>.md
     └── events/YYYY-MM.jsonl
 ```
 
-El board va dentro a proposito: la spec, la revision y la ficha de la PR se versionan con el codigo, asi que **quien lee el PR ve por que se hizo el cambio y quien lo valido**. Un repo, un board, un brain.
+El board va dentro a proposito: la spec, los informes y la ficha se versionan con el codigo, asi que **quien lee el cambio ve por que se hizo y quien lo aprobo**. Un repo, un board, un brain.
 
 El orquestador lo crea solo la primera vez. A mano:
 
@@ -157,7 +185,7 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --r
 python "$HOME\.config\opencode\tools\board.py" init "$repo\.factory\board" --template "$HOME\.config\opencode\pipelines\software-factory\board.template.json" --id mi-proyecto --prefix SF
 ```
 
-La plantilla importa porque el agente no puede llegar a la columna terminal (`done`): la mueve la persona.
+La plantilla declara las clases de actor (`orchestrator`, `worker`, `human`) y sus transiciones: los workers no mueven columnas, y la terminal solo la mueve el orquestador.
 
 ## Crear un encargo
 
@@ -192,13 +220,14 @@ El board guarda la memoria del **proceso** (encargos, runs, eventos, artefactos)
 
 Un repo, un brain. Vive **en el repo** para que viaje con el codigo, se versione con git y se revise en el PR.
 
-Las tres etapas lo consultan **antes de decidir**:
+Las etapas lo consultan **antes de decidir**:
 
 | Etapa | Consulta | Que da en su informe |
 |---|---|---|
 | spec | `decision`, `architecture` | un gotcha o un patron del repo |
 | build | `decision`, `architecture`, `learning` | un gotcha o un patron del repo |
-| validate | `decision`, `learning` | un defecto con causa raiz |
+| review | `decision`, `learning` | una convencion que el cambio rompe |
+| approval | `decision` | un hecho que el repo no tiene registrado |
 
 **El brain tiene un solo escritor: el orquestador.** Las etapas consultan y dan su informe; el orquestador decide que va al brain y lo escribe. Lo que no aprueba, no entra.
 
@@ -211,8 +240,8 @@ La regla es exigible, no una buena intencion:
 1. El orquestador lee el brain y se asegura de que el mapa de arquitectura existe y describe el repo.
 2. Lo que el encargo deja abierto se lo pregunta al humano, con alternativas a mano. El humano decide; el orquestador escribe el ADR.
 3. La spec lleva siempre una seccion **"Decisiones de arquitectura"** con esos ids. "Ninguna" necesita justificacion.
-4. Cada ADR declarado tiene que **existir** en el brain: el validador lo comprueba con `memory_query.py --id`.
-5. El validador mira el diff y pregunta si el cambio **cambia la forma del sistema**. Si si y no hay un ADR que lo cubra, es un FAIL: no lo arregla, lo reporta.
+4. Cada ADR declarado tiene que **existir** en el brain: el approver lo comprueba con `memory_query.py --id`.
+5. El approver mira el diff y pregunta si el cambio **cambia la forma del sistema**. Si si y no hay un ADR que lo cubra, no lo aprueba: lo escala a la persona.
 6. Ni la spec ni el build deciden arquitectura: si necesitan una, lo dicen y paran.
 7. El brain lo escribe solo el orquestador: las etapas dan su informe, el decide que entra.
 8. El tool aplica las reglas de transicion: `board.json` las declara y `board.py` las comprueba al mover la card. Con la regla de la plantilla, **no se pasa de spec a build si la spec declara un ADR que no existe en el brain**:
@@ -225,7 +254,7 @@ La regla es exigible, no una buena intencion:
    SF-005 no puede pasar de spec a build: spec.md declara ADR-0099 y no existe en decision
    ```
 
-La ficha de la PR lista los ADR: quien mergea ve la decision antes de aprobar.
+La ficha de la merge lista los ADR: quien lea el cambio ve la decision antes de aprobar.
 
 ```powershell
 $s = "$HOME\.config\opencode\skills\factory-memory\scripts"
@@ -244,7 +273,7 @@ En OpenCode, pidele al agente principal:
 usa la skill factory con el encargo SF-001
 ```
 
-El orquestador toma el encargo de `intake`, crea la rama en el repo, despacha las tres etapas una a una con `subagent`, y deja la card en `pr` con la ficha.
+El orquestador toma el encargo de `intake`, crea la rama en el repo, despacha spec y build, elige los revisores con el diff delante y los lanza en paralelo, espera a todos sus informes, despacha al approver, y mergea la rama si la decision es `APPROVE`.
 
 ## Ver el avance
 
@@ -259,8 +288,6 @@ Desde dentro del repo, el board se encuentra solo (busca `.factory/board` hacia 
 ## Que no hace todavia
 
 - **Repos remotos.** No hay `push`, ni PR de GitHub, ni issues de GitHub. Todo local.
-- **Rondas de revision.** Una sola pasada de validacion. No hay bucle de arreglar-y-revisar.
-- **Gate de riesgo.** No hay un paso que clasifique el cambio (backend, base de datos, nucleo) y decida si necesita a una persona antes de seguir. En la v2 **todo** acaba en `pr` esperando merge: es la version conservadora.
 - **Encargos en paralelo.** El orquestador procesa uno por vez. El board ya soportaria varios.
 - **Cron.** No hay programacion: se lanza a mano.
 - **Mapa de arquitectura generado.** El registro `architecture/` existe y se actualiza a mano; generarlo con `code-wiki` (que ya sabe sacar `architecture.md` con diagramas Mermaid de cualquier repo) es el siguiente enganche.

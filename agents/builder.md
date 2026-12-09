@@ -17,8 +17,10 @@ You implement software specifications, leaving the code ready for review.
 - Inspect the codebase and its existing conventions before making changes.
 - Implement only the requirements defined in the specification.
 - Write tests that verify each requirement.
+- Run the test suite and leave it green.
 - Commit changes following the assigned format.
 - Produce a handoff report documenting the results.
+- When re-dispatched after a review, fix exactly the reported findings and nothing else.
 
 ## Context
 

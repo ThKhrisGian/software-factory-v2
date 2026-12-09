@@ -145,7 +145,8 @@ Antes de decidir, lee. Antes de escribir, comprueba que no estas duplicando un r
 | orquestador | `decision`, `architecture` | decide que va al brain: lo escribe (el unico escritor) |
 | spec | `decision`, `architecture` | un gotcha o un patron del repo, en su informe |
 | build | `decision`, `architecture`, `learning` | un gotcha o un patron del repo, en su informe |
-| validate | `decision`, `learning` | un defecto con causa raiz, en su informe |
+| review | `decision`, `learning` | una convencion que el cambio rompe, en su informe |
+| approval | `decision` | un hecho que el repo no tiene registrado, en su informe |
 
 Una etapa que **solo se ejecuto** no da nada que guardar. Lo que da no es un añadido al informe: es contenido, el hecho, como se comprueba y por que importa.
 

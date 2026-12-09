@@ -1,12 +1,12 @@
 {
   "id": "software-factory",
-  "version": 2,
+  "version": 3,
   "orchestrator_skill": "factory",
   "board": {
     "template": "board.template.json",
     "pickup_column": "intake",
     "terminal_column": "done",
-    "columns": ["intake", "spec", "build", "validate", "pr", "done"]
+    "columns": ["intake", "spec", "build", "review", "approval", "done"]
   },
   "brief": {
     "repo_key": "repo:",
@@ -35,13 +35,75 @@
       "artifact": "handoff.md"
     },
     {
-      "id": "validate",
-      "column": "validate",
-      "agent": "validator",
-      "skill": "factory-validate",
-      "artifact": "review.md"
+      "id": "review",
+      "column": "review",
+      "panel": true,
+      "skill": "factory-review",
+      "artifact": "reviews/<reviewer>.md"
+    },
+    {
+      "id": "approval",
+      "column": "approval",
+      "agent": "approver",
+      "skill": "factory-approve",
+      "artifact": "approval.md"
     }
   ],
+  "reviewers": {
+    "card_column": "review",
+    "report_dir": "reviews",
+    "base": {
+      "agent": "code-reviewer",
+      "when": "el cambio toca codigo"
+    },
+    "conditional": [
+      {
+        "agent": "security-reviewer",
+        "signals": [
+          "autenticacion", "sesiones", "secretos", "permisos",
+          "entrada de usuario", "red", "dependencias", "datos en reposo"
+        ]
+      },
+      {
+        "agent": "ui-reviewer",
+        "signals": [
+          "estilos", "plantillas", "componentes", "assets",
+          "tipografia", "color", "diseno visual"
+        ]
+      },
+      {
+        "agent": "ux-reviewer",
+        "signals": [
+          "flujos de usuario", "navegacion", "formularios", "alta de usuario",
+          "mensajes de error", "estados vacios", "textos de interfaz"
+        ]
+      }
+    ],
+    "extra_allowed": true,
+    "max_parallel": 4
+  },
+  "merge_policy": {
+    "authorizer": "approver",
+    "executor": "orchestrator",
+    "decisions": ["APPROVE", "CHANGES", "ESCALATE"],
+    "autonomous_ok_when": [
+      "la suite pasa y el builder lo demostro con el comando y su salida",
+      "no queda ningun hallazgo bloqueante sin resolver",
+      "el cambio no afecta al funcionamiento normal de la app",
+      "no hay migracion, ni cambio de configuracion o de infraestructura, ni contrato publico roto"
+    ],
+    "escalate_when": [
+      "el cambio afecta al funcionamiento normal de la app y no se puede verificar",
+      "queda una decision de arquitectura abierta",
+      "los revisores no coinciden y no hay evidencia para desempatar"
+    ],
+    "merge": {
+      "command": "git merge --no-ff <rama>",
+      "target": "la rama base anotada",
+      "push": false
+    },
+    "max_review_cycles": 3
+  },
   "change_types": {
     "feature": {
       "label": "Funcionalidad nueva",
@@ -50,7 +112,7 @@
       "skills": ["research", "prototype"],
       "spec": ["Objetivo", "Fuera de alcance", "Contexto", "Requisitos", "Diseno", "Riesgos", "Preguntas abiertas"],
       "build": ["Un commit por requisito", "Una prueba por requisito", "Nada que no este en la spec"],
-      "validate": ["Cada requisito demostrado con la suite", "Nada de lo de antes roto"]
+      "review": ["Cada requisito de la spec esta implementado y solo eso", "Nada de lo de antes roto"]
     },
     "bugfix": {
       "label": "Correccion de un defecto",
@@ -59,7 +121,7 @@
       "skills": ["diagnosing-bugs", "tdd"],
       "spec": ["Sintoma", "Reproduccion", "Causa raiz", "Correccion", "Prueba de regresion", "Fuera de alcance"],
       "build": ["Primero la prueba que falla, despues el arreglo", "El arreglo mas pequeno que la arregla", "Ningun cambio de comportamiento fuera del defecto"],
-      "validate": ["La prueba de regresion falla sin el arreglo y pasa con el", "La suite entera sigue en verde"]
+      "review": ["La prueba de regresion falla sin el arreglo y pasa con el", "El defecto no vuelve con otro nombre"]
     },
     "refactor": {
       "label": "Reestructuracion sin cambio de comportamiento",
@@ -68,7 +130,7 @@
       "skills": ["codebase-design", "ponytail"],
       "spec": ["Estado actual", "Estado deseado", "Invariantes que no cambian", "Plan de pasos", "Fuera de alcance"],
       "build": ["La suite pasa antes y despues", "Ningun cambio de comportamiento observable", "Un commit por paso del plan"],
-      "validate": ["Los tests pasan antes y despues", "El comportamiento es identico", "No hay codigo muerto nuevo"]
+      "review": ["Los tests pasan antes y despues", "El comportamiento es identico", "No hay codigo muerto nuevo"]
     },
     "docs": {
       "label": "Documentacion",
@@ -77,7 +139,7 @@
       "skills": ["perfect-docs"],
       "spec": ["Que hay que documentar", "Para quien", "Fuera de alcance"],
       "build": ["Cada ejemplo se ejecuta", "Los enlaces apuntan a algo real"],
-      "validate": ["Los ejemplos funcionan", "Los enlaces resuelven"]
+      "review": ["Los ejemplos funcionan", "Los enlaces resuelven"]
     },
     "deps": {
       "label": "Dependencias",
@@ -86,7 +148,7 @@
       "skills": ["research", "requesting-code-review"],
       "spec": ["Que dependencia y por que", "Version", "Impacto", "Plan de vuelta atras", "Fuera de alcance"],
       "build": ["Un commit por dependencia", "La suite pasa con la version nueva"],
-      "validate": ["La suite pasa", "No hay avisos nuevos", "Se puede volver atras"]
+      "review": ["La suite pasa", "No hay avisos nuevos", "Se puede volver atras"]
     },
     "perf": {
       "label": "Rendimiento",
@@ -95,7 +157,7 @@
       "skills": [],
       "spec": ["Que es lento y cuanto", "Como se mide", "Objetivo medible", "Fuera de alcance"],
       "build": ["Medir antes y despues, con el mismo metodo", "El cambio no altera el comportamiento"],
-      "validate": ["La medida mejora", "Los tests siguen pasando"]
+      "review": ["La medida mejora", "Los tests siguen pasando"]
     },
     "chore": {
       "label": "Mantenimiento sin cambio de codigo",
@@ -104,24 +166,21 @@
       "skills": [],
       "spec": ["Que hay que hacer", "Fuera de alcance"],
       "build": ["Sin cambios de comportamiento"],
-      "validate": ["La suite sigue pasando"]
+      "review": ["La suite sigue pasando"]
     }
   },
   "git": {
     "branch": "factory/<tipo>/<id>-<slug>",
     "commit": "<tipo>(<id>): <que se hace>",
-    "merge": "--no-ff",
-    "base": "la rama de la que partes; se anota el sha y se pasa al build y al validador",
+    "merge": "--no-ff, por el orquestador, con la autorizacion del approver",
+    "base": "la rama de la que partes; se anota el sha y se pasa al build, a los revisores y al approver",
     "rules": [
       "Una rama por encargo",
       "Un commit por requisito (o por paso del plan)",
       "El id de la card va en el mensaje del commit",
-      "Nunca se hace push: la mergea una persona",
+      "La merge la autoriza el approver y la ejecuta el orquestador",
+      "Nunca se hace push",
       "El diff se revisa contra la base anotada, no contra la rama principal"
     ]
-  },
-  "pr": {
-    "column": "pr",
-    "artifact": "pr.md"
   }
 }

@@ -60,7 +60,7 @@ No leas el repo entero. Si el mapa del brain esta al dia, el brain te dice lo mi
 
 - **No tocas el frontmatter de la card** ni los ficheros del board (`board.json`, `events/`). Escribes un unico artefacto: `cards/<id>/spec.md`.
 - **Cada requisito se puede comprobar.** Si no dices como se comprueba, no es un requisito: es una idea. Repartelo o mandalo a "Preguntas abiertas".
-- **Numera con S1, S2, S3.** El numero lo usan el build y la validacion para hablar del mismo requisito.
+- **Numera con S1, S2, S3.** El numero lo usan el build y la revision para hablar del mismo requisito.
 - **Nada de codigo.** Ni snippets, ni firmas, ni estructura de ficheros. Eso es decision del build.
 - **No inventes requisitos.** Si el encargo no pide autenticacion, no la pongas. Lo que no esta en el encargo va a "Preguntas abiertas", con tu decision.
 - **Copia el enunciado** en "Objetivo" y "Fuera de alcance", sin recortarlo demeaningo. La spec es lo que el build implementa: si pierde detalle, el build lo inventa.

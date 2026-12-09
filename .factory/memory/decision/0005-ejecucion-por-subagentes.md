@@ -3,7 +3,7 @@ type: decision
 title: "La ejecucion va por subagentes y la mergea una persona"
 id: 0005
 date: 2026-12-08
-status: accepted
+status: superseded by ADR-0018
 ---
 
 ## Context and Problem Statement

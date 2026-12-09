@@ -55,6 +55,8 @@ git -C "<repo>" branch --show-current
 
 Si no es la del encargo, no empieces: dilo y paras.
 
+**El brief te dice si vienes de nuevo.** Si el encargo vuelve a build, el brief trae los hallazgos de la revision que hay que arreglar. En ese caso el alcance es **exactamente** esos hallazgos: no toques nada mas, aunque veas algo que te moleste. Lo que no sea un hallazgo va al informe, no al codigo.
+
 **El brain**, que es lo que el proyecto ya decidio:
 
 ```powershell
@@ -72,8 +74,9 @@ Lo que descubras del repo que no esta escrito (un gotcha, una trampa, una conven
 Tu brief te dice **las reglas de esta etapa para este tipo de cambio**. Se aplican ademas estas, que son de todos los tipos:
 
 - **Un commit por requisito** (o por paso del plan). Si varios requisitos son el mismo cambio atomico, van en un commit, y lo dices en el handoff: seis commits con estados intermedios en rojo no se revisan mejor, se revisan peor.
+- **El commit se lleva los artefactos.** La spec (`cards/<id>/spec.md`) esta dentro del repo: commiteala con el primer commit del encargo. En la rama no queda nada sin commitear.
 - **Nada que no este en la spec.** Si te sale una idea, no la metes. Si un requisito es imposible, lo dices en "Fuera de alcance" y lo reportas.
-- **Cada requisito lleva su prueba.** Sin test, el requisito no esta hecho.
+- **Cada requisito lleva su prueba.** Sin test, el requisito no esta hecho. Y la suite entera pasa antes de que entregues: si algo de lo de antes se rompio, se rompio en este encargo.
 - **No tocas el frontmatter de la card** ni los ficheros del board. Escribes codigo en el repo y un artefacto en `cards/<id>/`.
 - **No tocas el `git` mas alla de la rama.** No mergeas, no rebases lo que no es tuyo, no cambies la rama principal, no hagas push.
 - **Menos es mas.** Si hay dos formas de resolverlo, elige la que deja menos codigo y menos Tests que mantener. El cambio mas pequeno que resuelve el encargo es el que se revisa bien.
@@ -101,3 +104,5 @@ Si el brief pide mas skills (por ejemplo `tdd` en un bugfix, o `ponytail` en un 
 ## Como terminas
 
 Dejas la rama con los commits, escribes el handoff, y respondes al orquestador con una linea: que has hecho y que has dejado sin hacer. Si algo te bloquea, el outcome es `failed` y lo dices con el motivo: el orquestador lo sube a la persona.
+
+Si vienes a arreglar hallazgos de una revision, el handoff se **reescribe**: ahora describe el estado del encargo, no el primer intento. El orquestador y los revisores lo releen, y lo que hay en el handoff es lo que hay en la rama.
