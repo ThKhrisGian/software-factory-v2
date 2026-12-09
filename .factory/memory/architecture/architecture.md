@@ -2,7 +2,7 @@
 type: architecture
 title: "Arquitectura"
 id: architecture
-date: 2026-12-08
+date: 2026-12-09
 status: accepted
 ---
 
@@ -18,13 +18,13 @@ Todo local: no hay repositorio remoto, y la persona mergea.
 
 ## Que hay
 
-- `skills/factory/`: el orquestador. `SKILL.md` (el ciclo, los briefs, la politica de las decisiones de arquitectura), `factory.json` (el pipeline como dato), `board.template.json` (las columnas del board).
+- `skills/factory/`: el orquestador. `SKILL.md` (el ciclo, los briefs, la politica de las decisiones de arquitectura, las ordenes del orquestador), `factory.json` (el pipeline como dato), `board.template.json` (las columnas del board).
 - `skills/factory-spec/`, `skills/factory-build/`, `skills/factory-validate/`: el metodo de cada etapa. Cada uno produce un artefacto y nada mas.
 - `skills/factory-memory/`: el brain. Cuatro scripts (`memory_save.py`, `memory_query.py`, `memory_index.py`, `memory_common.py`) y el metodo de la memoria.
-- `agents/`: quien ejecuta cada etapa. `spec-writer`, `builder`, `validator`. Son subagentes: cada uno con un unico entregable.
+- `agents/`: quien ejecuta cada etapa, en ingles. `orchestrator` (el principal), `spec-writer`, `builder`, `validator`. Son el alma del agente: quien es, que hace, que artefacto da, que no toca.
 - `examples/`: un encargo de ejemplo y el board de ejemplo.
 - `install.py`: instala skills, agents y tools en el home del agente (`~/.config/opencode/`).
-- `.factory/memory/`: el brain de este repo. 11 decisiones (3 superadas, con su historia) y este mapa.
+- `.factory/memory/`: el brain de este repo. 15 decisiones (3 superadas, con su historia) y este mapa.
 
 ## Como encaja
 
@@ -49,9 +49,9 @@ Las tres etapas son subagentes: `spec-writer` (spec.md), `builder` (handoff.md y
 - No se despacha nada sin que el brain describa el repo (ADR-0010). Este fichero es ese mapa.
 - Git: una rama por encargo, un commit por requisito, el id de la card en el commit, nunca push.
 - El ciclo es lineal, pero se puede volver a spec: el contrato del encargo es la spec (ADR-0012).
-- Español en la prosa; codigo, rutas, comandos y nombres de campo en ingles.
+- Cada regla va donde la lee el agente que tiene que cumplirla: su definicion (`agents/*.md`, en ingles) o su metodo (`skills/factory-*/SKILL.md`). Este repo los documenta, no los cumple (ADR-0015).
+- Español en la prosa; codigo, rutas, comandos y nombres de campo en ingles. Los `agents/*.md` van en ingles.
 
 ## Como se prueba
 
 `python install.py --agent opencode`, y de punta a punta con un encargo de prueba en un repo de prueba (ver `AGENTS.md`).
-
