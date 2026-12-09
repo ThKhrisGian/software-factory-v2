@@ -23,6 +23,7 @@ Estas reglas no son opiniones: son lo que hace que la linea funcione. Si tocas a
 9. **La etapa no mueve la card de columna.** Eso es del orquestador, y el orquestador usa el tool del board.
 10. **El tipo de cambio manda.** El brief dice `tipo: <tipo>`; el orquestador lo resuelve en `factory.json` y se lo pasa a cada etapa con sus secciones, sus skills y sus reglas. Una etapa no se inventa el tipo: si el brief no lo dice, es `feature`; si dice uno que no existe, se para.
 11. **Git: una rama por encargo, un commit por requisito, el id de la card en el commit, nunca push.** La politica entera esta en `factory.json` (`git`).
+12. **Toda decision de arquitectura se guarda como ADR.** Sin mirar lo cara que sea de revertir: modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI, limites del repo. La escribe quien decide, antes de terminar su etapa, y la declara en su artefacto. El validador lo comprueba.
 
 ## Como se prueba
 
@@ -33,6 +34,7 @@ De punta a punta, con un encargo de prueba:
 3. Crea un encargo en `intake` con `repo: <ruta del repo de prueba>` en el brief.
 4. Lanza la skill `factory` sobre ese encargo.
 5. Comprueba: hay rama, hay commits, hay `spec.md`, `handoff.md`, `review.md` y `pr.md`, y la card esta en `pr`.
+6. Comprueba la regla de las decisiones: la spec tiene la seccion "Decisiones de arquitectura", cada ADR que declara existe en `.factory/memory/decision/`, y la ficha de la PR los lista.
 
 Si algo de eso falla, el fallo esta en una skill o en un agent. No metas un parche en el board.
 
