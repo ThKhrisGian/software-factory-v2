@@ -149,9 +149,20 @@ Las tres etapas lo consultan **antes de decidir**:
 
 | Etapa | Consulta | Escribe cuando |
 |---|---|---|
-| spec | `decision`, `architecture` | decide algo que el encargo no fijaba |
-| build | `decision`, `architecture`, `learning` | descubre un gotcha del repo |
-| validate | `decision`, `learning` | encuentra un defecto con causa raiz |
+| spec | `decision`, `architecture` | decide algo de arquitectura, o algo que el encargo no fijaba |
+| build | `decision`, `architecture`, `learning` | decide algo de arquitectura, o descubre un gotcha del repo |
+| validate | `decision`, `learning` | un defecto revela que faltaba una decision de arquitectura |
+
+**Toda decision de arquitectura se guarda, siempre**: sin mirar lo cara que sea de revertir. Es decision de arquitectura lo que cambia modulos, contratos publicos, formato de datos persistidos, donde vive el estado, dependencias, git/CI o los limites del repo.
+
+La regla es exigible, no una buena intencion:
+
+1. La spec lleva siempre una seccion **"Decisiones de arquitectura"** con los ids de sus ADR. "Ninguna" necesita justificacion.
+2. Cada ADR declarado tiene que **existir** en el brain: el validador lo comprueba con `memory_query.py --id`.
+3. El validador mira el diff y pregunta si el cambio **cambia la forma del sistema**. Si si y no hay un ADR que lo cubra, es un FAIL: no lo arregla, lo reporta.
+4. Si el build decide algo de arquitectura que la spec no previa, escribe su ADR antes de seguir y lo anota en el handoff.
+
+La ficha de la PR lista los ADR: quien mergea ve la decision antes de aprobar.
 
 ```powershell
 $s = "$HOME\.config\opencode\skills\factory-memory\scripts"
