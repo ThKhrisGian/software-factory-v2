@@ -24,7 +24,7 @@ Todo local: no hay repositorio remoto, y la persona mergea.
 - `agents/`: quien ejecuta cada etapa. `spec-writer`, `builder`, `validator`. Son subagentes: cada uno con un unico entregable.
 - `examples/`: un encargo de ejemplo y el board de ejemplo.
 - `install.py`: instala skills, agents y tools en el home del agente (`~/.config/opencode/`).
-- `.factory/memory/`: el brain de este repo. 10 decisiones y 0 learnings.
+- `.factory/memory/`: el brain de este repo. 11 decisiones (3 superadas, con su historia) y este mapa.
 
 ## Como encaja
 
