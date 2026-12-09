@@ -123,6 +123,10 @@ merge:   --no-ff, la autoriza el approver y la ejecuta el orquestador
 
 La factory depende del tool del board (`board.py`, instalado global). El board es la memoria y el unico escritor del frontmatter.
 
+### El alma del orquestador, instalada como `developer`
+
+El orquestador (`agents/orchestrator.md`) es el agente principal: lo carga quien lanza la factory, y `install.py` no lo instala. En OpenCode ese mismo alma esta instalada ademas como el agente **`developer`** (mismo contenido, otro nombre), para que una sesion nueva pueda arrancar con el. Si se pierde, se copia `agents/orchestrator.md` a `~/.config/opencode/agents/developer.md` y se cambia el `name` a `developer`.
+
 ### Donde vive cada regla
 
 El alma de un agente son sus dos ficheros: su definicion (`agents/<rol>.md`, en ingles: quien es, que hace, que artefacto da, que no toca) y su metodo (`skills/factory-<etapa>/SKILL.md`: el brain, el board, las pruebas, los comandos). Los dos se leen al empezar, antes de que el agente decida nada.
