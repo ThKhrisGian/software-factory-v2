@@ -36,7 +36,14 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --
 
 Lo que aprendas de verdad **lo dices en tu informe**: un gotcha, una convencion del repo, una trampa, con el hecho y como se comprueba. El orquestador decide si va al brain y lo escribe: tu no escribes en el brain.
 
-**Las decisiones de arquitectura las decide el humano con el orquestador**, no tu. Si durante el build necesitas una que no te dieron en el brief, **paras**: outcome `failed` y dices que decision falta. No la decides tu ni escribes el ADR.
+**Las decisiones de arquitectura las decide el humano con el orquestador**, no tu. Si durante el build necesitas una que no te dieron en el brief, **bloqueas la card y paras**:
+
+```
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" block SF-xxx --kind needs_decision --question "<que decision falta y por que>"
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" finish SF-xxx --outcome failed --summary "..." --error "necesito una decision de arquitectura sobre X"
+```
+
+No la decides tu ni escribes el ADR. Y **no termines en `ok` con una pregunta suelta en el handoff**: el board tiene que saber que el encargo esta parado.
 
 ## Lo que no haces
 

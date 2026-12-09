@@ -182,6 +182,15 @@ La regla es exigible, no una buena intencion:
 5. El validador mira el diff y pregunta si el cambio **cambia la forma del sistema**. Si si y no hay un ADR que lo cubra, es un FAIL: no lo arregla, lo reporta.
 6. Ni la spec ni el build deciden arquitectura: si necesitan una, lo dicen y paran.
 7. El brain lo escribe solo el orquestador: las etapas proponen, el decide que entra.
+8. El tool aplica las reglas de transicion: `board.json` las declara y `board.py` las comprueba al mover la card. Con la regla de la plantilla, **no se pasa de spec a build si la spec declara un ADR que no existe en el brain**:
+   ```json
+   "gates": {"spec->build": {"type": "adr_links", "artifact": "spec.md",
+                              "section": "Decisiones de arquitectura",
+                              "ids_in": "../memory/decision"}}
+   ```
+   ```
+   SF-005 no puede pasar de spec a build: spec.md declara ADR-0099 y no existe en decision
+   ```
 
 La ficha de la PR lista los ADR: quien mergea ve la decision antes de aprobar.
 

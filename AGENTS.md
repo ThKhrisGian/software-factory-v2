@@ -27,6 +27,7 @@ Estas reglas no son opiniones: son lo que hace que la linea funcione. Si tocas a
 13. **No se despacha nada sin entender la arquitectura.** El brain tiene que describir el repo (mapa vivo); si no, el orquestador lo escribe antes de despachar.
 14. **El brain tiene un solo escritor: el orquestador.** Las etapas consultan el brain y proponen en su informe; el orquestador decide que va ahi y lo escribe.
 15. **Una etapa que necesita una decision bloquea la card y falla el run.** No termina en `ok` con una pregunta suelta en el artefacto: el mecanismo es `block --kind needs_decision` + `finish --outcome failed`, y lo resuelve el orquestador con `answer` (ADR-0013).
+16. **Las reglas de transicion las aplica el tool.** `board.json` declara las reglas por transicion (por ejemplo: no se pasa de spec a build si la spec declara un ADR que no existe en el brain) y `board.py` las comprueba al mover. Una regla que solo esta en las skills es una regla que depende de la atencion (ADR-0014).
 
 ## Como se prueba
 

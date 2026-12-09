@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from memory_common import MEMORY_SUBPATH, TYPES, find_root, records  # noqa: E402
+from memory_common import MEMORY_SUBPATH, TYPES, die, find_root, records  # noqa: E402
 
 
 def main() -> int:
@@ -26,6 +26,9 @@ def main() -> int:
 
     root = find_root(Path.cwd(), args.root)
     memory = root / MEMORY_SUBPATH
+    if not memory.is_dir():
+        die(f"este repo no tiene brain: {MEMORY_SUBPATH.as_posix()} no existe en {root}. "
+            "Inicializalo con memory_save.py --init.")
     all_records = records(memory)
 
     lines = [

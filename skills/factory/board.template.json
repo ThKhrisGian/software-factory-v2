@@ -31,6 +31,14 @@
     "build": 2,
     "validate": 2
   },
+  "gates": {
+    "spec->build": {
+      "type": "adr_links",
+      "artifact": "spec.md",
+      "section": "Decisiones de arquitectura",
+      "ids_in": "../memory/decision"
+    }
+  },
   "dispatch_columns": ["intake"],
   "terminal": "done"
 }

@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from memory_common import MEMORY_SUBPATH, find_root, records  # noqa: E402
+from memory_common import MEMORY_SUBPATH, die, find_root, records  # noqa: E402
 
 
 def is_superseded(record: dict) -> bool:
@@ -49,6 +49,9 @@ def main() -> int:
 
     root = find_root(Path.cwd(), args.root)
     memory = root / MEMORY_SUBPATH
+    if not memory.is_dir():
+        die(f"este repo no tiene brain: {MEMORY_SUBPATH.as_posix()} no existe en {root}. "
+            "Inicializalo con memory_save.py --init.")
     found = []
     for record in records(memory):
         if args.type and record.get("type") != args.type:
