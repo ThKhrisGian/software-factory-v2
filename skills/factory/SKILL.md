@@ -177,6 +177,8 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
 
 Si una etapa devuelve un bloqueo, no sigas: mueves la card a la etapa que se quedo, escribes el motivo en la card y lo dices. Escalar no es fallar.
 
+**Volver atras es normal.** Si decides algo a mitad de un build y la spec tiene que reflejarlo, mandas la card a `spec` (`move <id> spec --actor agent:orchestrator`) y re-despachas la spec antes de seguir. El contrato del encargo es la spec: lo que no esta en la spec, el validador no lo comprueba.
+
 ## El brief de cada etapa
 
 El brief es el prompt del subagente. No hay otro canal: lo que no pongas, no existe para el.

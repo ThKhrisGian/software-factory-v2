@@ -13,16 +13,16 @@
     "agent": {
       "intake": ["spec"],
       "spec": ["build"],
-      "build": ["validate"],
-      "validate": ["pr"],
+      "build": ["validate", "spec"],
+      "validate": ["pr", "spec"],
       "pr": [],
       "done": []
     },
     "human": {
       "intake": ["spec", "build", "validate", "pr"],
       "spec": ["build", "validate", "pr"],
-      "build": ["validate", "pr"],
-      "validate": ["pr", "build"],
+      "build": ["validate", "spec", "pr"],
+      "validate": ["pr", "build", "spec"],
       "pr": ["done", "build"],
       "done": []
     }
