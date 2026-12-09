@@ -63,7 +63,12 @@ Tu eres el **router**: lees el tipo en `factory.json` y lo metes en el brief de 
    ```
 3. **Las decisiones vigentes son el estado del mundo.** Si el encargo las contradice, no las aplicas: lo dices y lo decides con el humano.
 
-El mapa vivo lo mantienes tu: lo actualizas al cerrar un encargo que cambia la forma del repo.
+El mapa vivo lo mantienes tu: lo actualizas al cerrar un encargo que cambia la forma del repo. **Se actualiza con el script**, no editando el fichero a mano (el script rehace el frontmatter, y a mano te puedes meter un BOM sin darte cuenta):
+
+```powershell
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type architecture --body-file <fichero>
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
+```
 
 ## Las decisiones de arquitectura
 
