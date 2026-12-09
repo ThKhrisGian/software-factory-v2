@@ -45,7 +45,7 @@ Las etapas, columnas, agentes y artefactos estan en `skills/factory/factory.json
 | `skills/factory-validate/SKILL.md` | metodo de la etapa validate |
 | `skills/factory-memory/SKILL.md` | el brain: memoria durable del proyecto y su disciplina |
 | `skills/factory-memory/scripts/` | `memory_save.py`, `memory_query.py`, `memory_index.py` |
-| `examples/board.json` | el board de la factory: columnas, transiciones, wip |
+| `examples/board.json` | el board de la factory: columnas, transiciones, wip (ahora `skills/factory/board.template.json`) |
 | `install.py` | instala agentes y skills en el agente |
 
 La factory depende del tool del board (`board.py`, instalado global). El board es la memoria y el unico escritor del frontmatter.
@@ -57,23 +57,37 @@ python install.py --list
 python install.py --agent opencode
 ```
 
-## Preparar el board
+## El envoltorio
 
-```powershell
-$board = "D:\gian-second-brain\boards\factory"
-python "$HOME\.config\opencode\tools\board.py" init $board --prefix SF --columns intake,spec,build,validate,pr,done
-Copy-Item examples\board.json "$board\board.json" -Force
-python "$HOME\.config\opencode\tools\board.py" switch factory
+Todo lo de la factory de un repo vive en una carpeta, dentro del repo:
+
+```
+<repo>/.factory/
+├── memory/          # el brain: decision, learning, architecture
+└── board/           # el board de ESTE repo
+    ├── board.json
+    ├── cards/<id>/{spec,handoff,review,pr}.md
+    └── events/YYYY-MM.jsonl
 ```
 
-`examples/board.json` importa porque el agente no puede llegar a la columna terminal (`done`): la mueve la persona.
+El board va dentro a proposito: la spec, la revision y la ficha de la PR se versionan con el codigo, asi que **quien lee el PR ve por que se hizo el cambio y quien lo valido**. Un repo, un board, un brain.
+
+El orquestador lo crea solo la primera vez. A mano:
+
+```powershell
+$repo = "D:\gian-second-brain\dev-projects\mi-proyecto"
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root $repo --init
+python "$HOME\.config\opencode\tools\board.py" init "$repo\.factory\board" --template "D:\gian-second-brain\dev-projects\software-factory-v2\skills\factory\board.template.json" --id mi-proyecto --prefix SF
+```
+
+La plantilla importa porque el agente no puede llegar a la columna terminal (`done`): la mueve la persona.
 
 ## Crear un encargo
 
 El brief tiene que decir **donde** se trabaja, con una linea `repo: <ruta>`:
 
 ```markdown
-repo: D:\gian-second-brain\dev-projects\board-demo
+repo: D:\gian-second-brain\dev-projects\mi-proyecto
 
 ## Que hay que hacer
 
@@ -81,7 +95,8 @@ Anade un boton que exporta el board a CSV. La columna se llama "publish".
 ```
 
 ```powershell
-python "$HOME\.config\opencode\tools\board.py" add "Exportar el board a CSV" --column intake --assignee agent:factory --body-file _briefs\encargo.md
+$board = "D:\gian-second-brain\dev-projects\mi-proyecto\.factory\board"
+python "$HOME\.config\opencode\tools\board.py" --board $board add "Exportar el board a CSV" --column intake --assignee agent:factory --body-file _briefs\encargo.md
 ```
 
 Si el brief no trae `repo:`, la card se bloquea y la factory para: no adivina la ruta.
@@ -130,9 +145,12 @@ El orquestador toma el encargo de `intake`, crea la rama en el repo, despacha la
 ## Ver el avance
 
 ```powershell
-python "$HOME\.config\opencode\tools\board.py" live          # quien trabaja en que card
-python "$HOME\.config\opencode\tools\board.py" dashboard --open   # el board en el navegador
+$board = "D:\gian-second-brain\dev-projects\mi-proyecto\.factory\board"
+python "$HOME\.config\opencode\tools\board.py" --board $board live          # quien trabaja en que card
+python "$HOME\.config\opencode\tools\board.py" --board $board dashboard --open   # el board en el navegador
 ```
+
+Desde dentro del repo, el board se encuentra solo (busca `.factory/board` hacia arriba).
 
 ## Que no hace todavia
 

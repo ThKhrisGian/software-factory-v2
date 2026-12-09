@@ -34,21 +34,33 @@ El encargo vive en el board. La memoria vive en el board. El codigo vive en el r
 
 Las etapas y sus columnas estan en `factory.json`, en la carpeta de esta skill. Las lees, no las adivinas.
 
+## El envoltorio
+
+Todo lo de la factory de un repo vive en una carpeta, dentro del repo:
+
+```
+<repo>/.factory/
+├── memory/          # el brain: decision, learning, architecture
+└── board/           # el board de ESTE repo: cards, events, artefactos
+    ├── board.json
+    ├── cards/<id>/{spec,handoff,review,pr}.md
+    └── events/YYYY-MM.jsonl
+```
+
+El board va dentro a proposito: la spec, la revision y la ficha de la PR se versionan con el codigo, asi que quien lee el PR ve **por que** se hizo el cambio y quien lo valido. Un repo, un board, un brain.
+
 ## El board
 
 El tool vive global:
 
 ```powershell
-python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" <comando>
+python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <comando>
 ```
-
-`<BOARD>` es la ruta del board que te pasen, o la del board activo (`board current`).
 
 | Momento | Comando |
 |---|---|
 | que encargo tomar | `ready --column intake` |
 | el brief del encargo | `context <id>` |
-| tomar la card tu | `claim <id> --agent agent:orchestrator` |
 | moverla de etapa | `move <id> <columna> --actor agent:orchestrator --note "..."` |
 | ver que hay vivo | `live` |
 | cerrar tu run | `finish <id> --outcome ok --summary "..."` |
@@ -58,7 +70,14 @@ python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" <comando>
 1. `ready --column intake`. Si no hay nada, dilo y para.
 2. `context <id>`. Del brief salen dos cosas: **que hay que hacer** y **donde** (una linea `repo: <ruta>`).
 3. Si el brief no trae `repo:`, la card se bloquea (`block <id> --kind needs_repo --question "..."`) y el ciclo para. No adivines la ruta.
-4. Asegura que el repo tiene brain: `python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --init` (es idempotente). El brain es **por repo**: guarda lo que el codigo no dice, y las etapas lo consultan antes de decidir.
+4. **Prepara el envoltorio** (una vez por repo; si ya existe, sigue):
+   ```powershell
+   # el brain
+   python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --init
+   # el board, con las columnas de la factory
+   python "$HOME\.config\opencode\tools\board.py" init "<repo>/.factory/board" --template "<skill>/board.template.json" --id <slug del repo> --prefix SF
+   ```
+   La plantilla vive en la carpeta de esta skill (`board.template.json`).
 5. Tu **no tomas** la card: la toma el worker de cada etapa y la suelta al cerrar su run. Tu mueves columnas, lees artefactos y despachas.
 6. Crea la rama en el repo: `git -C "<repo>" switch -c factory/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella. La **rama base** es la de la que partes, no la que suppose el encargo: el encargo anterior puede no estar mergeado. Anota el commit base (`git -C "<repo>" rev-parse --short HEAD` antes de crear la rama) y pasaselo al build y al validador, porque el diff contra `master` puede mezclar encargos.
 7. Mueve la card a la columna de la etapa y despachala. Al terminar: lees su artefacto, coriges la sesion (`session <id> <sessionID del subagente>`) y mueves la card a la columna de la etapa siguiente.
@@ -83,7 +102,7 @@ Eres el <rol> de una software factory. Trabajas en un repo y en un artefacto, y 
 Carga la skill <skill> y aplica solo su metodo.
 
 Encargo: <id>
-Board: <ruta del board>
+Board: <repo>/.factory/board
 Repo: <ruta del repo>
 Rama: <rama>
 Rama base: <la otra rama del repo>
