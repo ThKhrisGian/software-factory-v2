@@ -66,18 +66,16 @@ No leas el repo entero. Si el mapa del brain esta al dia, el brain te dice lo mi
 - **El alcance es pequeño.** Una spec que necesita 20 requisitos no es una spec: es un encargo partido. Escribe la spec del primer bloque y deja los demas fuera de alcance.
 - **En un bugfix, la causa raiz va primero.** Un arreglo sin causa raiz es un parche: vuelve el defecto con otro nombre.
 
-Cuando tomes una decision que el encargo no fijaba, dejala en el brain:
+Lo que descubras del repo que no esta escrito (un gotcha, una trampa, una convencion) lo dejas como learning:
 
 ```powershell
-python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type decision --slug <slug> --title "<titulo>" --body-file <fichero>
+python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type learning --slug <slug> --body "<el hecho, como se comprueba, por que importa>"
 python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --root "<repo>"
 ```
 
 ## Decisiones de arquitectura
 
-Una decision que cambia la forma del sistema (modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI, limites del repo) **se guarda siempre**, no por lo cara que sea de revertir. La lista exacta esta en la skill `factory-memory`.
-
-El ADR se escribe **antes** de terminar la spec, y su id va en la seccion "Decisiones de arquitectura":
+**Las decisiones de arquitectura las toma el orquestador, no tu.** Tu brief te pasa los ids de los ADR de este encargo, y tu los declaras en la seccion "Decisiones de arquitectura":
 
 ```markdown
 ## Decisiones de arquitectura
@@ -85,13 +83,9 @@ El ADR se escribe **antes** de terminar la spec, y su id va en la seccion "Decis
 - ADR-0003: <que se decidio> (<por que>)
 ```
 
-Si no tomaste ninguna, escribe "ninguna" **con una linea de justificacion**: "ninguna: el encargo no cambia modulos, contratos, datos, dependencias ni git". "Ninguna" sin justificacion no vale: no demuestra que se pregunto. Si una decision vigente choca con lo que exige el encargo, se guarda la nueva con `--supersedes` (la vieja queda como historia, no se borra) y lo dices aqui:
+Si el brief no te pasa ninguno, escribe "ninguna (el orquestador no vio decisiones de arquitectura)". No inventes ids y no escribas ADRs tu.
 
-```powershell
-python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --type decision --slug <slug> --supersedes 0002 --title "<titulo>" --body-file <fichero>
-```
-
-El id que sale lo pone el script. No lo inventas.
+Si al leer el codigo ves que **falta** una decision de arquitectura (algo que cambia modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI o los limites del repo, y el brief no la cubre), **no la decidas**: la escribes en "Preguntas abiertas" y lo dices en tu informe. El orquestador la toma, escribe el ADR y te re-despacha.
 
 ## Como terminas
 

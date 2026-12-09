@@ -36,7 +36,7 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_query.py" --
 
 Lo que aprendas de verdad se deja en el brain (`memory_save.py --type learning`): un gotcha, una convencion del repo, una trampa. La siguiente tarea tropieza con lo mismo si no lo dejas.
 
-**Si mientras programas decides algo de arquitectura** (modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI, limites del repo), escribes su ADR antes de seguir (`memory_save.py --type decision`) y pones su id en el handoff. La spec puede no haberlo previsto: esa decision tampoco se pierde.
+**Las decisiones de arquitectura las toma el orquestador**, no tu. Si durante el build necesitas una que no te dieron en el brief, **paras**: outcome `failed` y dices que decision falta. No la decides tu ni escribes el ADR.
 
 ## Lo que no haces
 
