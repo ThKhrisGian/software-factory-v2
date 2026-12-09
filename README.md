@@ -91,8 +91,8 @@ merge:   --no-ff, por una persona
 | `skills/factory-validate/SKILL.md` | metodo de la etapa validate |
 | `skills/factory-memory/SKILL.md` | el brain: memoria durable del proyecto y su disciplina |
 | `skills/factory-memory/scripts/` | `memory_save.py`, `memory_query.py`, `memory_index.py` |
-| `examples/board.json` | el board de la factory: columnas, transiciones, wip (ahora `pipelines/software-factory/board.template.json`) |
-| `install.py` | instala agentes y skills en el agente |
+| `examples/encargo-*.md` | encargos de ejemplo |
+| `install.py` | instala agentes, skills y pipelines en el agente |
 
 La factory depende del tool del board (`board.py`, instalado global). El board es la memoria y el unico escritor del frontmatter.
 
