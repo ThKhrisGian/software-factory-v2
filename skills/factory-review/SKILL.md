@@ -60,9 +60,11 @@ Un unico archivo: `cards/<id>/reviews/<rol>.md`, dentro del board. El `<rol>` es
 4. **El diff**, contra el sha base:
    ```powershell
    git -C "<repo>" diff --stat <sha-base>...<rama>
-   git -C "<repo>" diff <sha-base>...<rama>
+   git -C "<repo>" diff <sha-base>...<rama> -- ':!.factory'
    ```
    Si el diff es grande, lee por partes: primero el `--stat` para ver el mapa, luego los ficheros que tocan tu foco.
+
+**`.factory/` no es codigo del producto.** Es la memoria de la factory: la spec, el handoff, los informes, los eventos del board. No la revises, y no reportes hallazgos sobre ella. Para ver solo el codigo, excluyela del diff como en el comando de arriba.
 
 ## Tu foco
 

@@ -74,7 +74,7 @@ Lo que descubras del repo que no esta escrito (un gotcha, una trampa, una conven
 Tu brief te dice **las reglas de esta etapa para este tipo de cambio**. Se aplican ademas estas, que son de todos los tipos:
 
 - **Un commit por requisito** (o por paso del plan). Si varios requisitos son el mismo cambio atomico, van en un commit, y lo dices en el handoff: seis commits con estados intermedios en rojo no se revisan mejor, se revisan peor.
-- **El commit se lleva los artefactos.** La spec (`cards/<id>/spec.md`) esta dentro del repo: commiteala con el primer commit del encargo. En la rama no queda nada sin commitear.
+- **El commit se lleva los artefactos del encargo.** La spec (`cards/<id>/spec.md`) y tu handoff (`cards/<id>/handoff.md`) van con el commit del cambio. **Lo que escribe el board no**: el frontmatter de las cards, los eventos y los runs son estado del board, no tuyo; el orquestador lo commitea al cerrar el encargo.
 - **Nada que no este en la spec.** Si te sale una idea, no la metes. Si un requisito es imposible, lo dices en "Fuera de alcance" y lo reportas.
 - **Cada requisito lleva su prueba.** Sin test, el requisito no esta hecho. Y la suite entera pasa antes de que entregues: si algo de lo de antes se rompio, se rompio en este encargo.
 - **No tocas el frontmatter de la card** ni los ficheros del board. Escribes codigo en el repo y un artefacto en `cards/<id>/`.

@@ -173,7 +173,7 @@ El panel no se decide antes del build: se decide con el diff delante. Ese es el 
 
 ### Cuando el build repite
 
-Si el approver devuelve `CHANGES`, el encargo vuelve a `build`, el builder arregla, y **se repite la revision**. En la repeticion solo vuelven los revisores que Findings bloqueantes: los demas ya han dicho lo que tenian que decir, y volver a preguntarles es gastar sin gain. Si el builder ha tocado algo que no habia mirado nadie, anades ese revisor.
+Si el approver devuelve `CHANGES`, el encargo vuelve a `build`, el builder arregla, y **se repite la revision**. En la repeticion solo vuelven los revisores que dejaron hallazgos bloqueantes: los demas ya han dicho lo que tenian que decir, y volver a preguntarles es gastar sin gain. Si el builder ha tocado algo que no habia mirado nadie, anades ese revisor.
 
 El numero de rondas esta en `pipeline.json` (`merge_policy.max_review_cycles`). Si se agotan, la decision es `ESCALATE`: lo dice una persona, no el bucle.
 
@@ -259,7 +259,7 @@ Reglas:
 2. **Un commit por requisito** (o por paso del plan). El mensaje lleva el prefijo del tipo y el id de la card: `fix(SF-004): el frontmatter no deshacia las comillas`.
 3. **El id de la card va en el commit.** Es el hilo entre el codigo, la spec y la memoria: `git log --grep SF-004` te dice que paso con ese encargo.
 4. **La merge la autoriza el approver y la ejecutas tu.** Nadie mas.
-5. **El repo se deja como estaba.** Ni rebases de lo ajeno, ni push. La unica cosa que cambia la rama base es la merge que tu has autorizado.
+5. **El repo se deja como estaba.** Ni rebases de lo ajeno, ni push. Lo unico que cambia la rama base es la merge que tu has autorizado y el estado del board del encargo.
 
 ## El envoltorio
 
@@ -318,6 +318,11 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
 12. **Approval**: mueves la card a `approval`, creas la card del approver y lo despachas con la lista de informes.
 13. **La decision**: `APPROVE` -> ficha, commit de artefactos, merge y card a `done`. `CHANGES` -> card a `build` y re-despachas al builder con los hallazgos. `ESCALATE` -> card a `blocked` y esperas a la persona.
 14. `finish <id> --outcome ok --summary "..." --actor orchestrator:sw` para cerrar el run del encargo.
+15. **Deja el arbol limpio.** El board escribe dentro del repo (frontmatter de las cards, eventos, runs), asi que despues de los movimientos finales el arbol queda sucio. Commitea ese estado en la rama base y asi el repo queda como lo encontraste:
+   ```powershell
+   git -C "<repo>" add .factory
+   git -C "<repo>" commit -m "chore(<id>): estado final del board"
+   ```
 
 | Etapa | Columna a la que mueves antes de despachar | Artefacto que esperas |
 |---|---|---|
