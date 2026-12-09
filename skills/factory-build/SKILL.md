@@ -55,7 +55,12 @@ Tu brief te dice **las reglas de esta etapa para este tipo de cambio**. Se aplic
 - **No tocas el frontmatter de la card** ni los ficheros del board. Escribes codigo en el repo y un artefacto en `cards/<id>/`.
 - **No tocas el `git` mas alla de la rama.** No mergeas, no rebases lo que no es tuyo, no cambies la rama principal, no hagas push.
 - **Menos es mas.** Si hay dos formas de resolverlo, elige la que deja menos codigo y menos Tests que mantener. El cambio mas pequeno que resuelve el encargo es el que se revisa bien.
-- **No decides arquitectura.** Las decisiones de arquitectura las decide el humano con el orquestador, y te las dan en el brief. Si durante el build necesitas una que no te dieron (cambia modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI o limites del repo), **paras**: outcome `failed`, y en "Fuera de alcance" dices que decision falta. El orquestador la consulta al humano, escribe el ADR y te re-despacha.
+- **No decides arquitectura.** Las decisiones de arquitectura las decide el humano con el orquestador, y te las dan en el brief. Si durante el build necesitas una que no te dieron (cambia modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI o limites del repo), **bloqueas la card y paras**:
+  ```powershell
+  python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" block <id> --kind needs_decision --question "<que decision falta y por que>"
+  python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" finish <id> --outcome failed --summary "..." --error "necesito una decision de arquitectura sobre X"
+  ```
+  El orquestador ve la card en su `inbox`, decide (con el humano si es arquitectura), responde con `answer` y te re-despacha. **Terminar en `ok` con una pregunta suelta en el handoff no es preguntar: es dejar el encargo a medias sin que el board lo sepa.**
 
 ## Lo que cambia por tipo
 

@@ -80,7 +80,14 @@ Lo que descubras del repo que no esta escrito (un gotcha, una trampa, una conven
 
 Si el brief no te pasa ninguno, escribe "ninguna (el orquestador no vio decisiones de arquitectura)". No inventes ids y no escribas ADRs tu.
 
-Si al leer el codigo ves que **falta** una decision de arquitectura (algo que cambia modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI o los limites del repo, y el brief no la cubre), **no la decidas**: la escribes en "Preguntas abiertas" y lo dices en tu informe. El orquestador prepara las alternativas, lo consulta al humano, escribe el ADR y te re-despacha.
+Si al leer el codigo ves que **falta** una decision de arquitectura (algo que cambia modulos, contratos publicos, formato de datos, donde vive el estado, dependencias, git/CI o los limites del repo, y el brief no la cubre), **no la decidas**: **bloqueas la card y paras**, con el mismo mecanismo que el build:
+
+```powershell
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" block <id> --kind needs_decision --question "<que decision falta y por que>"
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" finish <id> --outcome failed --summary "..." --error "necesito una decision de arquitectura sobre X"
+```
+
+El orquestador la consulta al humano, escribe el ADR y te re-despacha. Lo que **si** decides tu (lo que no es arquitectura) va a "Preguntas abiertas", con tu decision y su motivo.
 
 ## Como terminas
 

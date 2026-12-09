@@ -105,6 +105,29 @@ python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_index.py" --
 
 Lo que decides tu: que entra. Lo que no apruebes, no entra. Y lo que se queda fuera no se pierde: queda en el artefacto de la etapa (spec, handoff, review), que se versiona con el codigo.
 
+## Cuando una etapa necesita una decision
+
+Las etapas no deciden arquitectura. Cuando una necesita una decision que no tiene, **bloquea la card** y cierra su run como fallido:
+
+```powershell
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" block <id> --kind needs_decision --question "<que decision falta y por que>"
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" finish <id> --outcome failed --summary "..." --error "necesito una decision sobre X"
+```
+
+Tu lo ves en el `inbox`, que es la lista de lo que espera:
+
+```powershell
+python "$HOME\.config\opencode\tools\board.py" --board "<BOARD>" inbox
+```
+
+Y lo resuelves asi:
+
+1. **Decides** lo que el encargo deja abierto: si es arquitectura, con el humano (preparas las alternativas y preguntas). Escribes el ADR si toca.
+2. **Respondes**: `answer <id> --text "<la decision tomada>"`. La card se desbloquea y la respuesta queda en su historial, junto a la pregunta.
+3. **Re-despachas** la etapa, en la misma columna.
+
+Una card bloqueada **no se puede mover** por un agente: el tool lo impide. Hasta que no respondas, el encargo no avanza. Eso es el pipeline funcionando, no una rua: por eso una etapa no puede terminar en `ok` con una pregunta suelta en el artefacto.
+
 ## Control de versiones
 
 La politica completa esta en `factory.json` (`git`). En corto:
@@ -157,6 +180,7 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
 ## El ciclo, paso a paso
 
 1. `ready --column intake`. Si no hay nada, dilo y para.
+2. `inbox`. Si hay cards bloqueadas esperando una decision, **atiende primero**: decide, responde con `answer` y re-despacha. Una card bloqueada no se mueve sola.
 2. `context <id>`. Del brief salen tres cosas: **que hay que hacer**, **donde** (una linea `repo: <ruta>`) y **de que tipo** (una linea `tipo: <tipo>`).
 3. Si el brief no trae `repo:`, la card se bloquea (`block <id> --kind needs_repo --question "..."`) y el ciclo para. No adivines la ruta.
 4. **Prepara el envoltorio** (una vez por repo; si ya existe, sigue):
@@ -278,6 +302,7 @@ Si la validacion dio FAIL en algun requisito, la ficha lo dice con todas las let
 - **Una decision de arquitectura va al brain, y la decides con el humano.** Tu preparas las alternativas, el humano decide, tu escribes el ADR. Si el build toma una que no estaba en la spec, se escribe su ADR y se anota en la ficha de la PR. Lo que no se guarda, se pierde.
 - **No despachas sin entender la arquitectura.** Si el brain no describe el repo, lo describes antes. Sin mapa, la etapa va a ciegas.
 - **El brain lo escribes tu.** Las etapas consultan y proponen; tu decides que va ahi y lo escribes.
+- **Atiendes el inbox.** Una card bloqueada espera tu: decide, responde con `answer` y re-despacha. No la muevas a la fuerza: el tool no te deja, y por eso esta bloqueada.
 - **No escribes el trabajo de una etapa.** Despachas; el subagente escribe su artefacto.
 - **No mueves la card a la columna terminal.** La mueve la persona.
 - **Un encargo, una rama.** Si la rama ya existe, la reutilizas.
