@@ -1,5 +1,3 @@
-<div align="center">
-
 # 🏭 software-factory-v2
 
 **Una fabrica de software local: un encargo → spec → build → panel de revision → aprobacion → merge.**
@@ -13,8 +11,6 @@
 ![Skill driven](https://img.shields.io/badge/agents%20%2B%20skills-8A6FBF)
 
 [Agente](#la-linea) · [Instalar](#instalar) · [Ejemplo](#crear-un-encargo) · [agent-kanban](#relacionado)
-
-</div>
 
 ---
 
@@ -349,8 +345,4 @@ Este repo tambien es su propio cliente: la memoria de la fabrica vive en [`/.fac
 
 ---
 
-<div align="center">
-
 <sub>Hecho con <code>install.py</code>, <code>board.py</code> y muchas reglas que no se rompen.</sub>
-
-</div>
