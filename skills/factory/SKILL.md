@@ -233,11 +233,13 @@ La ficha de la merge la escribes tu, en `cards/<id>/merge.md`:
 Despues de escribirla, **commiteas los artefactos del encargo en la rama** (informes, aprobacion y ficha) y mergeas:
 
 ```powershell
-git -C "<repo>" add .factory/board/cards/<id>
+git -C "<repo>" add .factory
 git -C "<repo>" commit -m "chore(<id>): revision, aprobacion y ficha de merge"
 git -C "<repo>" switch <rama-base>
 git -C "<repo>" merge --no-ff <rama-del-encargo>
 ```
+
+`git add .factory` se lleva el expediente (artefactos, registros del brain, estado de las cards) y deja fuera la bitacora, que el `.gitignore` del proyecto filtra.
 
 El orden importa: la ficha y los informes se commitean **antes** del merge, para que viajen con el codigo que se integra.
 
@@ -309,6 +311,21 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
    python "$HOME\.config\opencode\tools\board.py" init "<repo>/.factory/board" --template "$HOME\.config\opencode\pipelines\software-factory\board.template.json" --id <slug del repo> --prefix SF
    ```
    La plantilla vive con la pipeline (`pipelines/software-factory/board.template.json`).
+
+   **La politica de ruido**: escribe `<repo>/.factory/.gitignore` con esto (si ya existe, no lo sobrescribas):
+   ```
+   # La memoria de la factory dentro del repo: el expediente se versiona, la bitacora no.
+   board/events/
+   memory/index.md
+   ```
+   La bitacora (el log de eventos y el indice derivado del brain) cambia en cada movimiento del board: ensucia el arbol sin que nadie lo haya pedido. Todo lo demas (el encargo con su estado, los runs de cada intento, los artefactos y los registros del brain) si se versiona: es la historia del encargo y viaja con el codigo.
+
+   Con esta politica, `git status` solo muestra lo que el encargo produce: los artefactos y el estado de las cards.
+
+   Si la bitacora **ya estaba versionada** (un repo que corrio la factory antes de la politica), sacala del indice sin borrar el fichero de disco:
+   ```powershell
+   git -C "<repo>" rm -r --cached .factory/board/events .factory/memory/index.md
+   ```
 6. Tu **no tomas** la card: la toma el worker de cada etapa y la suelta al cerrar su run. Tu mueves columnas, lees artefactos y despachas.
 7. Crea la rama en el repo segun el tipo: `git -C "<repo>" switch -c factory/<tipo>/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella. **Anota el commit base antes de crearla** (`git -C "<repo>" rev-parse --short HEAD`): ese sha va en los briefs del build, de los revisores y del approver, porque el diff contra la rama principal puede mezclar encargos.
 8. **Entiende la arquitectura y decide con el humano lo que el encargo deja abierto** (ver las dos secciones de arriba): lees el brain, te aseguras de que el mapa de arquitectura existe y describe el repo, preparas las alternativas de lo que el encargo deja abierto, preguntas al humano, escribes los ADR que salgan y anotas los ids.
