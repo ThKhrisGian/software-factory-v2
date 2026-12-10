@@ -115,6 +115,7 @@ merge:   --no-ff, la autoriza el approver y la ejecuta el orquestador
 | `agents/ux-reviewer.md` | subagente que revisa la experiencia |
 | `agents/approver.md` | subagente que autoriza la merge |
 | `skills/factory/SKILL.md` | el orquestador: ciclo, briefs, el panel, la merge, reglas |
+| `skills/factory/scripts/init.py` | deja la factory lista en un repo: git, brain, board, ruido, `AGENTS.md`, `README.md` y los hechos del repo en el brain |
 | `pipelines/software-factory/pipeline.json` | la pipeline como dato: etapas, revisores, politica de merge, tipos de cambio |
 | `pipelines/software-factory/board.template.json` | el board de la pipeline: columnas, transiciones, wip, gates |
 | `skills/factory-spec/SKILL.md` | metodo de la etapa spec |
@@ -175,6 +176,34 @@ El tool del board va aparte (es global y no se toca):
 ```powershell
 git clone https://github.com/ThKhrisGian/agent-kanban
 python agent-kanban/install.py --agent opencode
+```
+
+## Iniciar un proyecto
+
+Un repo que todavia no tiene factory se deja listo con un comando:
+
+```powershell
+python "$HOME\.config\opencode\skills\factory\scripts\init.py" --repo "<repo>"
+```
+
+| Paso | Que hace |
+|---|---|
+| git | si el repo no es repo git, `git init`; si no tiene commits, un commit base (para que la factory tenga un sha del que tirar) |
+| brain | `.factory/memory/` con `decision/`, `learning/` y `architecture/` |
+| board | `.factory/board/` con las columnas de la pipeline |
+| ruido | `.factory/.gitignore`: el expediente se versiona, la bitacora no |
+| `AGENTS.md` | si no existe: donde vive la factory y que reglas se aplican |
+| `README.md` | si no existe: con el stack y el comando de pruebas deducidos |
+| memoria | el mapa de arquitectura y los aprendizajes del repo |
+
+Tres reglas que no se rompen:
+
+- **No sobrescribe nada.** Si el `README.md` o el `AGENTS.md` ya estan, los deja como estaban; si el mapa de arquitectura ya existe, no lo reescribe.
+- **Solo hechos.** El stack, las entradas y el comando de pruebas se deducen del repo y se escriben con su senal. Las **decisiones de arquitectura** no: esas las decide el humano con el orquestador, y se guardan como ADR.
+- **Es idempotente.** Se puede repetir: lo que ya esta, se queda.
+
+```powershell
+python "$HOME\.config\opencode\skills\factory\scripts\init.py" --repo "<repo>" --dry-run   # que haria, sin escribir
 ```
 
 ## El envoltorio

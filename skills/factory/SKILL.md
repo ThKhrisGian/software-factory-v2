@@ -279,6 +279,8 @@ Todo lo de la factory de un repo vive en una carpeta, dentro del repo:
 
 El board va dentro a proposito: la spec, los informes y la ficha viajan con el codigo, asi que quien lee el cambio ve **por que** se hizo y quien lo aprobo. Un repo, un board, un brain.
 
+`skills/factory/scripts/init.py` deja ese envoltorio listo en un repo que no lo tiene: git, brain, board, politica de ruido, `AGENTS.md`, `README.md` y los hechos del repo en el brain.
+
 ## El board
 
 El tool vive global:
@@ -303,7 +305,13 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
 2. `inbox`. Si hay cards bloqueadas esperando una decision, **atiende primero**: decide, responde con `answer` y re-despacha. Una card bloqueada no se mueve sola.
 3. `context <id>`. Del brief salen tres cosas: **que hay que hacer**, **donde** (una linea `repo: <ruta>`) y **de que tipo** (una linea `tipo: <tipo>`).
 4. Si el brief no trae `repo:`, la card se bloquea (`block <id> --kind needs_repo --question "..."`) y el ciclo para. No adivines la ruta.
-5. **Prepara el envoltorio** (una vez por repo; si ya existe, sigue):
+5. **Prepara el envoltorio** (una vez por repo; si ya existe, sigue). Hay un script que lo deja listo:
+   ```powershell
+   python "$HOME\.config\opencode\skills\factory\scripts\init.py" --repo "<repo>"
+   ```
+   El script es idempotente: no sobrescribe nada que ya exista. Hace: `git init` (si el repo no lo tiene) con su commit base, el brain (`memory_save.py --init`), el board con las columnas de la pipeline, la politica de ruido en `<repo>/.factory/.gitignore`, `AGENTS.md` y `README.md` si no existen, y **el mapa de arquitectura y los aprendizajes** del repo: los hechos se deducen (stack, entradas, comando de pruebas), las decisiones no se inventan.
+
+   A mano, si el script no esta:
    ```powershell
    # el brain
    python "$HOME\.config\opencode\skills\factory-memory\scripts\memory_save.py" --root "<repo>" --init
@@ -312,7 +320,7 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
    ```
    La plantilla vive con la pipeline (`pipelines/software-factory/board.template.json`).
 
-   **La politica de ruido**: escribe `<repo>/.factory/.gitignore` con esto (si ya existe, no lo sobrescribas):
+   **La politica de ruido**: la escribe el script en `<repo>/.factory/.gitignore` (si ya existe, no la sobrescribe):
    ```
    # La memoria de la factory dentro del repo: el expediente se versiona, la bitacora no.
    board/cards/*.md

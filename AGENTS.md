@@ -66,4 +66,5 @@ Si algo de eso falla, el fallo esta en una skill o en un agent. No metas un parc
 | El brain y sus scripts | `skills/factory-memory/SKILL.md`, `skills/factory-memory/scripts/` |
 | Quien es cada agente | `agents/*.md` (en ingles) |
 | El envoltorio por repo | `<repo>/.factory/{memory,board}/` |
+| La preparacion de un repo | `skills/factory/scripts/init.py` |
 | La instalacion | `install.py` |
