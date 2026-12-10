@@ -1,31 +1,44 @@
-# software-factory-v2
+<div align="center">
 
-Software factory local: un encargo -> spec -> build -> panel de revision -> aprobacion -> merge. La merge la autoriza el approver y la ejecuta el orquestador.
+# 🏭 software-factory-v2
 
-El encargo vive en un board (cards en Markdown). La memoria vive en el board. El codigo vive en el repo que dice el encargo. No hay repos remotos: todo es local.
+**Una fabrica de software local: un encargo → spec → build → panel de revision → aprobacion → merge.**
+
+<sub>La merge la autoriza el *approver* y la ejecuta el orquestador. Nada sale del disco sin que lo autorice una persona.</sub>
+
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Cero dependencias](https://img.shields.io/badge/dependencias-ninguna-2D8A5A)
+![Local first](https://img.shields.io/badge/push-nunca-E09F3E)
+![Repos remotos](https://img.shields.io/badge/repos%20remotos-no-6B7A8F)
+![Skill driven](https://img.shields.io/badge/agents%20%2B%20skills-8A6FBF)
+
+[Agente](#la-linea) · [Instalar](#instalar) · [Ejemplo](#crear-un-encargo) · [agent-kanban](#relacionado)
+
+</div>
+
+---
+
+## Que es
+
+Una fabrica local que ejecuta encargos de principio a fin, sin intervencion humana en el medio y sin salir del disco.
+
+- El **encargo** vive en un board (cards en Markdown).
+- La **memoria** vive en el brain del repo (`.factory/memory/`).
+- El **codigo** vive en el repo que dice el encargo.
+- No hay repos remotos: no hay `push`, ni PR, ni issues. Todo local.
+
+El flow es dato, no codigo: las etapas, columnas, agentes y artefactos estan en `pipelines/software-factory/pipeline.json`. Se cambian sin tocar una linea de la factory.
 
 ## La linea
 
+```mermaid
+flowchart TD
+  A["encargo · card en intake"] -->|"orquestador: crea la rama"| B["spec<br/>spec-writer → spec.md"]
+  B -->|"orquestador: mueve la card"| C["build<br/>builder → handoff.md"]
+  C -->|"orquestador: lee el diff y elige revisores"| D["review<br/>panel en paralelo → reviews/rol.md"]
+  D -->|"orquestador: espera a todos los informes"| E["approval<br/>approver → approval.md"]
+  E -->|"orquestador: mergea si la decision es APPROVE"| F["done"]
 ```
-  encargo (card en intake)
-       |  orquestador: crea la rama
-       v
-  spec       ->  spec-writer   ->  cards/<id>/spec.md
-       |  orquestador: mueve la card
-       v
-  build      ->  builder        ->  cards/<id>/handoff.md
-       |  orquestador: lee el diff y elige los revisores
-       v
-  review     ->  panel en paralelo -> cards/<id>/reviews/<rol>.md
-       |  orquestador: espera a todos los informes
-       v
-  approval   ->  approver       ->  cards/<id>/approval.md
-       |  orquestador: mergea (si la decision es APPROVE)
-       v
-  done
-```
-
-Las etapas, columnas, agentes y artefactos estan en `pipelines/software-factory/pipeline.json`. Son dato: se cambian sin tocar codigo.
 
 | Etapa | Columna | Quien | Skill | Artefacto |
 |---|---|---|---|---|
@@ -51,20 +64,16 @@ Cada revisor es una card en la columna `review`, con su agente asignado, y todos
 
 La aprobacion es una **decision**, no una columna: vive en `cards/<id>/approval.md`. Solo el approver autoriza; solo el orquestador ejecuta. La factory no hace push.
 
-
 ### Cuando una etapa necesita una decision
 
-Las etapas no deciden arquitectura. Si una necesita una decision que no tiene, **bloquea la card y
-falla su run**; no termina en `ok` con una pregunta suelta en el artefacto:
+Las etapas no deciden arquitectura. Si una necesita una decision que no tiene, **bloquea la card y falla su run**; no termina en `ok` con una pregunta suelta en el artefacto:
 
 ```powershell
 python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" block <id> --kind needs_decision --question "<que decision falta y por que>"
 python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" finish <id> --outcome failed --summary "..." --error "necesito una decision sobre X"
 ```
 
-El orquestador la ve en `inbox`, decide (con el humano si es arquitectura, escribiendo el ADR si
-toca), responde con `answer <id> --text "<la decision>"` y re-despacha la etapa. Una card bloqueada
-**no se puede mover** por un agente: hasta que no respondes, el encargo no avanza.
+El orquestador la ve en `inbox`, decide (con el humano si es arquitectura, escribiendo el ADR si toca), responde con `answer <id> --text "<la decision>"` y re-despacha la etapa. Una card bloqueada **no se puede mover** por un agente: hasta que no respondes, el encargo no avanza.
 
 ## Tipos de cambio
 
@@ -121,7 +130,7 @@ merge:   --no-ff, la autoriza el approver y la ejecuta el orquestador
 | `examples/encargo-*.md` | encargos de ejemplo |
 | `install.py` | instala agentes, skills y pipelines en el agente |
 
-La factory depende del tool del board (`board.py`, instalado global). El board es la memoria y el unico escritor del frontmatter.
+La factory depende del tool del board ([agent-kanban](#relacionado)), instalado global. El board es la memoria y el unico escritor del frontmatter.
 
 ### El alma del orquestador, instalada como `developer`
 
@@ -164,6 +173,13 @@ python install.py --agent opencode
 ```
 
 Las skills y los agents van a `<agente>/skills/` y `<agente>/agents/`. Las pipelines van a `<agente>/pipelines/`.
+
+El tool del board va aparte (es global y no se toca):
+
+```powershell
+git clone https://github.com/ThKhrisGian/agent-kanban
+python agent-kanban/install.py --agent opencode
+```
 
 ## El envoltorio
 
@@ -252,11 +268,13 @@ La regla es exigible, no una buena intencion:
 6. Ni la spec ni el build deciden arquitectura: si necesitan una, lo dicen y paran.
 7. El brain lo escribe solo el orquestador: las etapas dan su informe, el decide que entra.
 8. El tool aplica las reglas de transicion: `board.json` las declara y `board.py` las comprueba al mover la card. Con la regla de la plantilla, **no se pasa de spec a build si la spec declara un ADR que no existe en el brain**:
+
    ```json
    "gates": {"spec->build": {"type": "adr_links", "artifact": "spec.md",
-                              "section": "Decisiones de arquitectura",
-                              "ids_in": "../memory/decision"}}
+                             "section": "Decisiones de arquitectura",
+                             "ids_in": "../memory/decision"}}
    ```
+
    ```
    SF-005 no puede pasar de spec a build: spec.md declara ADR-0099 y no existe en decision
    ```
@@ -300,3 +318,39 @@ Desde dentro del repo, el board se encuentra solo (busca `.factory/board` hacia 
 - **Mapa de arquitectura generado.** El registro `architecture/` existe y se actualiza a mano; generarlo con `code-wiki` (que ya sabe sacar `architecture.md` con diagramas Mermaid de cualquier repo) es el siguiente enganche.
 
 Esos son los siguientes escalones, no la primera tanda del dia uno.
+
+---
+
+## Relacionado
+
+### 🧩 [agent-kanban](https://github.com/ThKhrisGian/agent-kanban)
+
+La factory no mueve cards por su cuenta: usa **agent-kanban** como tool del board. `board.py` es el unico escritor del frontmatter y del log de eventos, y aplica las transiciones declaradas en `board.json` (columnas, wip, gates, clases de actor).
+
+| Aqui · software-factory-v2 | Ahi · agent-kanban |
+|---|---|
+| **que** se hace y en que orden: etapas, agentes, skills, panel | **como** se mueve una card: transiciones, wip, log, dashboard |
+| `pipelines/software-factory/pipeline.json` | `board.json` de cada board |
+| el orquestador, que despacha | `board.py` + la skill `board` |
+| el brain (`.factory/memory/`) | el board (`.factory/board/`) |
+
+Se instalan los dos:
+
+```powershell
+python install.py --agent opencode          # la factory: agentes, skills, pipelines
+python agent-kanban/install.py --agent opencode   # el tool del board
+```
+
+La factory **necesita** el tool del board: sin el, no hay donde vivir el encargo.
+
+### 🧠 El brain de la fabrica
+
+Este repo tambien es su propio cliente: la memoria de la fabrica vive en [`/.factory/memory/`](.factory/memory) — 18 decisiones (ADR), 2 aprendizajes y el mapa de arquitectura. Se lee con `memory_query.py` y se escribe con `memory_save.py`.
+
+---
+
+<div align="center">
+
+<sub>Hecho con <code>install.py</code>, <code>board.py</code> y muchas reglas que no se rompen.</sub>
+
+</div>
