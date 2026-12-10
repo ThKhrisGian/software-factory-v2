@@ -171,6 +171,7 @@ Todo lo de la factory de un repo vive en una carpeta, dentro del repo:
 
 ```
 <repo>/.factory/
+├── .gitignore         # la politica de ruido: expediente si, bitacora no
 ├── memory/          # el brain: decision, learning, architecture
 └── board/           # el board de ESTE repo
     ├── board.json
@@ -180,6 +181,8 @@ Todo lo de la factory de un repo vive en una carpeta, dentro del repo:
 ```
 
 El board va dentro a proposito: la spec, los informes y la ficha se versionan con el codigo, asi que **quien lee el cambio ve por que se hizo y quien lo aprobo**. Un repo, un board, un brain.
+
+El `.gitignore` de `.factory/` separa lo que se versiona de lo que no: **el expediente** (artefactos, runs, registros del brain) viaja con el codigo; **la bitacora** (el estado de las cards, el log de eventos y el indice derivado del brain) cambia en cada movimiento del board y se queda en disco. Con esa politica el arbol solo ensucia con lo que el encargo produce.
 
 El orquestador lo crea solo la primera vez. A mano:
 

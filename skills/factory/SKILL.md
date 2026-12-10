@@ -239,7 +239,7 @@ git -C "<repo>" switch <rama-base>
 git -C "<repo>" merge --no-ff <rama-del-encargo>
 ```
 
-`git add .factory` se lleva el expediente (artefactos, registros del brain, estado de las cards) y deja fuera la bitacora, que el `.gitignore` del proyecto filtra.
+`git add .factory` se lleva el expediente (artefactos, runs y registros del brain) y deja fuera la bitácora, que el `.gitignore` del proyecto filtra.
 
 El orden importa: la ficha y los informes se commitean **antes** del merge, para que viajen con el codigo que se integra.
 
@@ -315,16 +315,20 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
    **La politica de ruido**: escribe `<repo>/.factory/.gitignore` con esto (si ya existe, no lo sobrescribas):
    ```
    # La memoria de la factory dentro del repo: el expediente se versiona, la bitacora no.
+   board/cards/*.md
    board/events/
    memory/index.md
    ```
-   La bitacora (el log de eventos y el indice derivado del brain) cambia en cada movimiento del board: ensucia el arbol sin que nadie lo haya pedido. Todo lo demas (el encargo con su estado, los runs de cada intento, los artefactos y los registros del brain) si se versiona: es la historia del encargo y viaja con el codigo.
+   La bitacora (el estado de las cards, el log de eventos y el indice derivado del brain) cambia en cada movimiento del board: ensucia el arbol sin que nadie lo haya pedido. Todo lo demas (los artefactos del encargo, los runs de cada intento y los registros del brain) si se versiona: es la historia del encargo y viaja con el codigo.
 
-   Con esta politica, `git status` solo muestra lo que el encargo produce: los artefactos y el estado de las cards.
+   **Lo que se pierde al ignorar las cards**: el frontmatter (columna, responsable) y el enunciado del encargo no viajan en git. El enunciado viaja en la spec, que lo copia entero en "Objetivo" y "Fuera de alcance"; y sigue en disco, en el repo.
+
+   Con esta politica, `git status` solo muestra lo que el encargo produce: los artefactos, los runs y los registros del brain.
 
    Si la bitacora **ya estaba versionada** (un repo que corrio la factory antes de la politica), sacala del indice sin borrar el fichero de disco:
    ```powershell
-   git -C "<repo>" rm -r --cached .factory/board/events .factory/memory/index.md
+   git -C "<repo>" rm -r --cached .factory/board/cards .factory/board/events .factory/memory/index.md
+   git -C "<repo>" add .factory
    ```
 6. Tu **no tomas** la card: la toma el worker de cada etapa y la suelta al cerrar su run. Tu mueves columnas, lees artefactos y despachas.
 7. Crea la rama en el repo segun el tipo: `git -C "<repo>" switch -c factory/<tipo>/<id>-<slug>` (slug: 3-5 palabras del titulo, en minusculas y con guiones). Si la rama ya existe, sigue en ella. **Anota el commit base antes de crearla** (`git -C "<repo>" rev-parse --short HEAD`): ese sha va en los briefs del build, de los revisores y del approver, porque el diff contra la rama principal puede mezclar encargos.
@@ -335,10 +339,10 @@ python "$HOME\.config\opencode\tools\board.py" --board "<repo>/.factory/board" <
 12. **Approval**: mueves la card a `approval`, creas la card del approver y lo despachas con la lista de informes.
 13. **La decision**: `APPROVE` -> ficha, commit de artefactos, merge y card a `done`. `CHANGES` -> card a `build` y re-despachas al builder con los hallazgos. `ESCALATE` -> card a `blocked` y esperas a la persona.
 14. `finish <id> --outcome ok --summary "..." --actor orchestrator:sw` para cerrar el run del encargo.
-15. **Deja el arbol limpio.** El board escribe dentro del repo (frontmatter de las cards, eventos, runs), asi que despues de los movimientos finales el arbol queda sucio. Commitea ese estado en la rama base y asi el repo queda como lo encontraste:
+15. **Deja el arbol limpio.** Con la politica de ruido, lo unico que puede quedar sin commitear son los registros del brain que hayas escrito (un learning, un ADR). Si `git status` muestra algo, commitealo en la rama base y asi el repo queda como lo encontraste:
    ```powershell
    git -C "<repo>" add .factory
-   git -C "<repo>" commit -m "chore(<id>): estado final del board"
+   git -C "<repo>" commit -m "chore(<id>): memoria del encargo"
    ```
 
 | Etapa | Columna a la que mueves antes de despachar | Artefacto que esperas |
