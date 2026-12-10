@@ -28,7 +28,7 @@ El flow es dato, no codigo: las etapas, columnas, agentes y artefactos estan en 
 ## La linea
 
 ```mermaid
-flowchart TD
+flowchart LR
   A["encargo · card en intake"] -->|"orquestador: crea la rama"| B["spec<br/>spec-writer → spec.md"]
   B -->|"orquestador: mueve la card"| C["build<br/>builder → handoff.md"]
   C -->|"orquestador: lee el diff y elige revisores"| D["review<br/>panel en paralelo → reviews/rol.md"]
